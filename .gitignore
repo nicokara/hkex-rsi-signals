@@ -4,6 +4,7 @@ data/app/latest_scan.json
 
 # Generated dashboards & markdown reports
 outputs/
+backup/
 
 # Python virtual environments & caches
 .venv/
