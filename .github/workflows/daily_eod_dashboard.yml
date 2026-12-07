@@ -1,0 +1,74 @@
+name: Daily HK EOD RSI Dashboard (GitHub Pages)
+
+on:
+  schedule:
+    # Mon-Fri 08:45 UTC == 16:45 HKT (HKT has no DST, after HKEX 16:10 close)
+    - cron: "45 8 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore cached EOD OHLCV history
+        uses: actions/cache@v4
+        with:
+          path: data/hk_ohlcv_eod.csv.gz
+          key: eod-ohlcv-${{ github.run_id }}
+          restore-keys: |
+            eod-ohlcv-
+
+      - name: Run Free EOD scan and build static GitHub Pages HTML
+        run: |
+          python -m src.app.scan --write-pages-index
+
+      - name: Commit updated learning-loop state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/app/recommendations_log.csv data/app/evaluation_outcomes.csv data/app/rule_registry.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(eod): update daily EOD learning state [skip ci]"
+            git push
+          else
+            echo "No learning-loop state changes to commit."
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: outputs/pages
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
