@@ -96,29 +96,34 @@ def score_fired_signals(fired_items: list[dict[str, Any]]) -> list[dict[str, Any
             oos_note = f"樣本外同向偏少 (n={oos_n})"
         elif oos_n == 0:
             oos_sub = 0.40
-            oos_note = "樣本外無數據"
+            oos_note = "無樣本外數據"
         else:
             oos_sub = 0.20
-            oos_note = f"樣本外轉弱/反向 (n={oos_n})"
+            oos_note = f"樣本外轉弱 (n={oos_n})"
         comp_oos = 100.0 * w["oos_consistency"] * oos_sub
 
         # 4. Regime Match (15%)
+        regime_label = (
+            "高於200天線"
+            if trend_regime == "Above_200DMA"
+            else ("低於200天線" if trend_regime == "Below_200DMA" else "趨勢未知")
+        )
         rkey = (direction, int(rule["rsi_n"]), str(rule["threshold_pair"]), str(rule["persistence"]), str(rule["trigger"]), trend_regime)
         reg_slice = regime_map.get(rkey)
         if reg_slice and reg_slice["n_events"] >= 10:
             favorable_dir = (reg_slice["mean_excess_c2c"] > 0) if direction == "Low" else (reg_slice["mean_excess_c2c"] < 0)
             if favorable_dir and reg_slice["win_rate_lift_pp"] > 0:
                 reg_sub = 1.0
-                reg_note = f"{trend_regime} 順歷史優勢 (n={reg_slice['n_events']})"
+                reg_note = f"{regime_label} 順歷史優勢 (n={reg_slice['n_events']})"
             elif favorable_dir or reg_slice["win_rate_lift_pp"] > 0:
                 reg_sub = 0.70
-                reg_note = f"{trend_regime} 歷史中性偏正 (n={reg_slice['n_events']})"
+                reg_note = f"{regime_label} 歷史偏正 (n={reg_slice['n_events']})"
             else:
                 reg_sub = 0.30
-                reg_note = f"{trend_regime} 歷史偏弱 (n={reg_slice['n_events']})"
+                reg_note = f"{regime_label} 歷史偏弱 (n={reg_slice['n_events']})"
         else:
             reg_sub = 0.60
-            reg_note = f"{trend_regime} 分層樣本不足"
+            reg_note = f"{regime_label} 分層樣本不足"
         comp_regime = 100.0 * w["regime_match"] * reg_sub
 
         # 5. Market Clustering Penalty (10%)
@@ -126,7 +131,7 @@ def score_fired_signals(fired_items: list[dict[str, Any]]) -> list[dict[str, Any
         cluster_pct = dir_count / float(total_uni) * 100.0
         if cluster_pct <= 5.0:
             clus_sub = 1.0
-            clus_note = f"個別股異動 ({dir_count}隻/{cluster_pct:.1f}%)"
+            clus_note = f"個別股份異動 ({dir_count}隻/{cluster_pct:.1f}%)"
         elif cluster_pct <= 15.0:
             clus_sub = 0.70
             clus_note = f"輕微板塊集中 ({dir_count}隻/{cluster_pct:.1f}%)"
@@ -135,7 +140,7 @@ def score_fired_signals(fired_items: list[dict[str, Any]]) -> list[dict[str, Any
             clus_note = f"大市共振警報 ({dir_count}隻/{cluster_pct:.1f}%)"
         else:
             clus_sub = 0.10
-            clus_note = f"極端全市場共振 ({dir_count}隻/{cluster_pct:.1f}%，等同單一押注)"
+            clus_note = f"全市場共振 ({dir_count}隻/{cluster_pct:.1f}%，等同單一押注)"
         comp_cluster = 100.0 * w["clustering"] * clus_sub
 
         total_score = round(comp_hit_lift + comp_sample + comp_oos + comp_regime + comp_cluster, 1)

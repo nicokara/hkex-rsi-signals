@@ -420,7 +420,7 @@ def scan_as_of_date(
                             if p_req >= 2 and int(st["streak"][t_idx]) == (p_req - 1):
                                 thr_target = hi if direction == "High" else lo
                                 cmp_txt = f"≥{int(thr_target)}" if direction == "High" else f"≤{int(thr_target)}"
-                                near_reason = f"已連區 {p_req - 1}/{p_req} 日，明日 RSI-{rsi_n} 維持 {cmp_txt} 即觸發"
+                                near_reason = f"已連續 {p_req - 1}/{p_req} 日在區內，明日 RSI-{rsi_n} 維持 {cmp_txt} 即觸發"
                         else:
                             k_req = st["relaxed"][pers]["k_req"]
                             m_win = st["relaxed"][pers]["m_win"]
@@ -429,7 +429,7 @@ def scan_as_of_date(
                             if (not bool(st["relaxed"][pers]["relaxed_active"][t_idx])) and recent_hits == (k_req - 1):
                                 thr_target = hi if direction == "High" else lo
                                 cmp_txt = f"≥{int(thr_target)}" if direction == "High" else f"≤{int(thr_target)}"
-                                near_reason = f"近{m_win - 1}日已有{k_req - 1}日達標，明日 RSI-{rsi_n} {cmp_txt} 即達 {k_req}/{m_win}"
+                                near_reason = f"近 {m_win - 1} 日已有 {k_req - 1} 日達標，明日 RSI-{rsi_n} {cmp_txt} 即觸發 ({k_req}/{m_win})"
                     else:
                         # exit trigger: currently in zone with streak >= p_req (strict) or in_episode (relaxed)
                         if pers.startswith("strict_"):
@@ -437,12 +437,12 @@ def scan_as_of_date(
                             if bool(st["zone_mask"][t_idx]) and int(st["streak"][t_idx]) >= p_req:
                                 thr_target = hi if direction == "High" else lo
                                 cmp_txt = f"<{int(thr_target)}" if direction == "High" else f">{int(thr_target)}"
-                                near_reason = f"已在區內 {int(st['streak'][t_idx])} 日（達{p_req}日門檻），明日 RSI-{rsi_n} 離區 {cmp_txt} 即觸發 Exit"
+                                near_reason = f"已在區內 {int(st['streak'][t_idx])} 日（達 {p_req} 日），明日 RSI-{rsi_n} 離區 {cmp_txt} 即觸發離區訊號"
                         else:
                             if bool(st["zone_mask"][t_idx]) and bool(st["relaxed"][pers]["in_episode"][t_idx]):
                                 thr_target = hi if direction == "High" else lo
                                 cmp_txt = f"<{int(thr_target)}" if direction == "High" else f">{int(thr_target)}"
-                                near_reason = f"已在寬鬆區間內，明日 RSI-{rsi_n} 離區 {cmp_txt} 即觸發 Exit"
+                                near_reason = f"已在寬鬆區內，明日 RSI-{rsi_n} 離區 {cmp_txt} 即觸發離區訊號"
 
                     if near_reason:
                         stock_watched = True

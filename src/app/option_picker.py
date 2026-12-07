@@ -43,9 +43,9 @@ def _format_exit_plan_tc(entry_opt_px: float) -> str:
     tp_px = entry_opt_px * (1.0 + OPTION_TP_PCT)
     sl_px = max(0.0, entry_opt_px * (1.0 + OPTION_FLOOR_SL_PCT))
     return (
-        f"期權 +{int(round(OPTION_TP_PCT * 100))}% 止賺（目標期權價 HK${tp_px:.3f}）、"
-        f"期權 -{int(round(abs(OPTION_FLOOR_SL_PCT) * 100))}% 硬止損（止損期權價 HK${sl_px:.3f}）、"
-        f"或滿 {MAX_HOLD_DAYS} 個交易日時間止損"
+        f"期權 +{int(round(OPTION_TP_PCT * 100))}% 止賺（目標 HK${tp_px:.3f}）、"
+        f"-{int(round(abs(OPTION_FLOOR_SL_PCT) * 100))}% 止蝕（止蝕 HK${sl_px:.3f}），"
+        f"或滿 {MAX_HOLD_DAYS} 個交易日平倉"
     )
 
 
@@ -137,13 +137,13 @@ def _compute_scenarios(
     if is_call:
         scen_defs = [
             ("悲觀 (P10)", q10),
-            ("中位 (Median)", q50),
+            ("中位 (P50)", q50),
             ("樂觀 (P90)", q90),
         ]
     else:
         scen_defs = [
             ("悲觀 (P90升)", q90),
-            ("中位 (Median)", q50),
+            ("中位 (P50)", q50),
             ("樂觀 (P10跌)", q10),
         ]
 
@@ -215,10 +215,11 @@ def _build_eod_cards(
     k_sp_s = find_strike_for_delta(S, T0, RISK_FREE_R, DIV_YIELD_Q, sig0, DELTA_SPREAD_SHORT, is_call)
 
     primary_struct = "Deep_ITM" if iv_hv <= IV_HV_ADAPTIVE_THRESHOLD else "Debit_Spread"
+    spread_lbl = "牛市跨價組合" if is_call else "熊市跨價組合"
     specs = [
-        ("Deep_ITM", f"深度價內單腿 ({opt_side} ~0.70Δ)", k_itm, None),
-        ("Debit_Spread", f"牛/熊跨價差 ({opt_side} 0.65Δ/0.30Δ)", k_sp_l, k_sp_s),
-        ("ATM_Option", f"價平進取單腿 ({opt_side} ~0.50Δ)", k_atm, None),
+        ("Deep_ITM", f"深度價內長倉 ({opt_side} ~0.70Δ)", k_itm, None),
+        ("Debit_Spread", f"{spread_lbl} ({opt_side} 0.65Δ/0.30Δ)", k_sp_l, k_sp_s),
+        ("ATM_Option", f"等價進取長倉 ({opt_side} ~0.50Δ)", k_atm, None),
     ]
 
     cards = []
@@ -256,7 +257,7 @@ def _build_eod_cards(
                 "contract_code": f"理論 {signal_item['code']} {opt_side} {k_l:.2f}" + (f" / -{k_s:.2f}" if k_s else ""),
                 "long_code": None,
                 "short_code": None,
-                "expiry": f"~{TARGET_DTE}DTE (理論)",
+                "expiry": f"~{TARGET_DTE}日 (理論)",
                 "dte": TARGET_DTE,
                 "strike_long": round(k_l, 2),
                 "strike_short": round(k_s, 2) if k_s else None,
@@ -324,21 +325,22 @@ def pick_options_for_signals(
         out_item["iv_hv_ratio"] = round(iv_hv, 3)
 
         if not has_opt:
-            out_item["adaptive_recommendation_tc"] = "無港股期權（僅供正股 EOD 觀察）"
+            out_item["adaptive_recommendation_tc"] = "無上市股票期權（僅作正股觀察）"
             out_item["option_cards"] = []
             out_item["best_option_worth_score"] = 0.0
             out_item["final_rank_score"] = round(0.55 * item["signal_confidence"], 1)
             enriched_list.append(out_item)
             continue
 
+        spread_lbl = "牛市跨價組合" if is_call else "熊市跨價組合"
         adaptive_tc = (
-            f"理論 IV 代理 = 20日實現波幅 × {IV_HV_PROXY_MULT:.2f}（IV/HV={iv_hv:.2f} ≤ {IV_HV_ADAPTIVE_THRESHOLD}）→ 建議「深度價內單腿 (~0.70Δ)」"
+            f"估算 IV = 20日 HV × {IV_HV_PROXY_MULT:.2f}（IV/HV={iv_hv:.2f} ≤ {IV_HV_ADAPTIVE_THRESHOLD}）→ 建議「深度價內長倉 (~0.70Δ)」"
             if iv_hv <= IV_HV_ADAPTIVE_THRESHOLD
-            else f"理論 IV 代理 = 20日實現波幅 × {IV_HV_PROXY_MULT:.2f}（IV/HV={iv_hv:.2f} > {IV_HV_ADAPTIVE_THRESHOLD}）→ 建議「扣帳價差 (0.65Δ/0.30Δ)」"
+            else f"估算 IV = 20日 HV × {IV_HV_PROXY_MULT:.2f}（IV/HV={iv_hv:.2f} > {IV_HV_ADAPTIVE_THRESHOLD}）→ 建議「{spread_lbl} (0.65Δ/0.30Δ)」"
         )
         out_item["adaptive_recommendation_tc"] = adaptive_tc
 
-        q_msg = f"免費 EOD 理論估算 (HV×{IV_HV_PROXY_MULT:.2f} 代理・無即時盤口) [{quote_ts}]"
+        q_msg = f"BSM 收市估算 (HV×{IV_HV_PROXY_MULT:.2f}・無即時盤口) [{quote_ts}]"
         cards = _build_eod_cards(item, iv0, hv0, iv_hv, is_call, q_msg)
         cards.sort(key=lambda c: (not c["is_adaptive_primary"], -c["option_worth_score"]))
         best_worth = max(c["option_worth_score"] for c in cards)

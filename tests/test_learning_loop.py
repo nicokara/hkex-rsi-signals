@@ -137,7 +137,8 @@ class TestLearningLoop(unittest.TestCase):
             {"optionable_df": pd.DataFrame([{"code": "HK.00700", "option_vol_rank": 1}])},
         )
         self.assertTrue(picked[0]["option_cards"][0]["is_theoretical"])
-        self.assertIn("免費 EOD 理論估算", picked[0]["option_cards"][0]["quote_status"])
+        self.assertIn("BSM 收市估算", picked[0]["option_cards"][0]["quote_status"])
+        self.assertNotIn("免費", picked[0]["option_cards"][0]["quote_status"])
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)

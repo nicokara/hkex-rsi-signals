@@ -104,8 +104,8 @@ def revisit_rules(
             ):
                 r["lifecycle_status"] = "retired"
                 r["governance_note"] = (
-                    f"免費 EOD 追蹤結算 {live_closed_n} 筆未達門檻"
-                    f"（後驗勝率 {post_win:.1f}%，淨回報 {live_opt_ret*100:.1f}%），已自動淘汰"
+                    f"追蹤平倉 {live_closed_n} 宗未達標"
+                    f"（後驗勝率 {post_win:.1f}%，淨回報 {live_opt_ret*100:.1f}%），已淘汰"
                 )
             elif live_closed_n >= DEMOTE_MIN_LIVE_N and (
                 post_win < DEMOTE_MAX_POSTERIOR_WIN
@@ -113,7 +113,7 @@ def revisit_rules(
                 or cal_drift < DEMOTE_MAX_CAL_DRIFT_PP
             ):
                 r["lifecycle_status"] = "watchlist"
-                r["governance_note"] = f"推薦追蹤出現衰退/偏差 ({cal_drift:+.1f}pp)，降級至觀察期"
+                r["governance_note"] = f"追蹤出現衰退/偏差 ({cal_drift:+.1f}pp)，降級觀察"
             elif (
                 cur_status in ("candidate", "small_sample", "watchlist")
                 and live_closed_n >= PROMOTE_MIN_LIVE_N
@@ -123,11 +123,11 @@ def revisit_rules(
             ):
                 r["lifecycle_status"] = "core"
                 r["governance_note"] = (
-                    f"推薦追蹤驗證達標（{live_closed_n} 筆 / {live_dates} 日，"
-                    f"後驗勝率 {post_win:.1f}%，淨回報 {live_opt_ret*100:+.1f}%），晉升核心規則"
+                    f"追蹤達標（{live_closed_n} 宗 / {live_dates} 日，"
+                    f"後驗勝率 {post_win:.1f}%，淨回報 {live_opt_ret*100:+.1f}%），晉升核心"
                 )
             else:
-                r["governance_note"] = f"推薦追蹤累積中（已結算 {live_closed_n} 筆 / 進行中 {live_n - live_closed_n} 筆）"
+                r["governance_note"] = f"追蹤中（已平倉 {live_closed_n} / 持倉中 {live_n - live_closed_n}）"
 
     weight_diag: dict[str, Any] = {"ready": False, "closed_n": 0, "correlations": {}}
     if not eval_df.empty:
@@ -216,9 +216,9 @@ def revisit_rules(
         today_tag = now_hkt.strftime("%Y%m%d")
         rep_path = APP_OUT_DIR / f"rule_revisit_report_{today_tag}.md"
         lines = [
-            f"# 港股 RSI 規則覆盤與貝葉斯學習報告 - 免費 EOD 版 ({now_hkt.strftime('%Y-%m-%d')})",
+            f"# 港股 RSI 規則覆盤及貝葉斯學習報告 ({now_hkt.strftime('%Y-%m-%d')})",
             "",
-            "> **研究用途聲明**：本報告僅作免費 EOD 收市數據追蹤與理論 BSM 期權模擬（以出場扣價差淨回報 > 0% 為準），不構成任何投資建議。",
+            "> **研究用途聲明**：本報告僅作收市數據追蹤及理論 BSM 期權模擬（以平倉扣差價淨回報 > 0% 為準），不構成任何投資建議。",
             "",
             f"- 規則庫總數：**{len(rules)}** 條（狀態分佈：`{status_counts}`）",
             f"- 累計已結算獨立交易（去重後）：**{weight_diag['closed_n']}** 筆",

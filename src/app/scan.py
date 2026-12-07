@@ -173,7 +173,7 @@ def run_scan(
                 "primary_horizon_d": PRIMARY_HORIZON,
                 "hit_min_pct": RULE_HIT_MIN_PCT,
                 "lift_min_pp": RULE_LIFT_MIN_PP,
-                "fdr_note": "歷史研究 904 個組合中，經日期聚類校正及 BH-FDR (q < 0.05) 檢驗後 0 個達統計顯著；本免費 EOD 版使用 Yahoo Finance / HKEX 收市數據及 BSM 理論期權估算（HV×1.08 代理），僅作研究輔助。",
+                "fdr_note": "歷史研究 904 個組合經日期聚類校正及 BH-FDR (q < 0.05) 檢驗後 0 個達統計顯著；本工具以 Yahoo / HKEX 收市價及 BSM 理論期權估算（20日 HV×1.08），僅供研究參考。",
             },
         }
     )

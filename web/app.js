@@ -55,12 +55,45 @@
   }
 
   function tierLabel(tier) {
-    if (tier === "core") return ["核心驗證", "accent"];
+    if (tier === "core") return ["核心", "accent"];
     if (tier === "candidate") return ["候選 (n≥30)", "good"];
     if (tier === "small_sample") return ["小樣本 (n<30)", "warn"];
     if (tier === "watchlist") return ["觀察中", "warn"];
     if (tier === "retired") return ["已淘汰", "bad"];
     return [tier || "-", ""];
+  }
+
+  function formatOutcomeStatus(st) {
+    const s = String(st || "");
+    if (s.startsWith("已結算")) return "已平倉";
+    if (s.startsWith("進行中")) return "持倉中";
+    return s || "-";
+  }
+
+  function formatExitReason(reason) {
+    return String(reason || "")
+      .replace(/硬止損/g, "止蝕")
+      .replace(/止損\(跳空\)/g, "止蝕(裂口)")
+      .replace(/止賺\(跳空\)/g, "止賺(裂口)")
+      .replace(/10日時間止損/g, "滿10日平倉")
+      .replace(/尚無後續交易日/g, "待下個交易日");
+  }
+
+  function formatPricingSource(src) {
+    const s = String(src || "");
+    if (s === "EOD BSM扣價差") return "BSM 扣差價";
+    if (s === "正股扣印花稅") return "正股扣稅費";
+    return s || "BSM";
+  }
+
+  function formatStructureName(s) {
+    const map = {
+      Deep_ITM: "深價內長倉",
+      Debit_Spread: "跨價組合",
+      ATM_Option: "等價長倉",
+      Stock_Only: "僅正股",
+    };
+    return map[s] || s || "-";
   }
 
   function updateLiveStatusIndicator() {
@@ -76,25 +109,25 @@
     if (isLocalServer()) {
       if (liveServerReady === true) {
         dot.classList.add("ok");
-        labelText = "免費 EOD 本地模式 (Yahoo / HKEX)";
+        labelText = "本地收市模式 (Yahoo / HKEX)";
       } else if (liveServerReady === false) {
         dot.classList.add("warn");
-        labelText = "免費 EOD 本地伺服器待機";
+        labelText = "本地伺服器待機";
       } else {
         dot.classList.add("warn");
-        labelText = "檢查本地 EOD 伺服器中...";
+        labelText = "連線檢查中...";
       }
     } else if (isHttp) {
       dot.classList.add("ok");
-      labelText = "GitHub Pages 自動收市報告 (Yahoo / HKEX EOD)";
+      labelText = "GitHub Pages 收市報告";
     } else {
       dot.classList.add("ok");
-      labelText = "離線靜態檢視 (Yahoo / HKEX EOD)";
+      labelText = "離線靜態報告";
     }
 
     statusEl.appendChild(dot);
     statusEl.appendChild(el("span", "", labelText));
-    updatedEl.textContent = "數據更新：" + (PAYLOAD.generated_at || "-");
+    updatedEl.textContent = "更新：" + (PAYLOAD.generated_at || "-");
   }
 
   // ---- Header Telemetry & KPI Rail ----
@@ -111,15 +144,15 @@
     const ruleTrigCount = st.fired_rule_triggers ?? st.fired_signals ?? 0;
     const firedTrades = st.fired_signals ?? 0;
     const kpis = [
-      ["掃描交易日", PAYLOAD.scan_date || "-", PAYLOAD.as_of_override ? "歷史回放模式" : "最新港股交易日"],
-      ["恒生指數", fmtNum(hsi.close, 1), regimeTxt + " · RSI-14=" + fmtNum(hsi.rsi_14, 1)],
+      ["收市日", PAYLOAD.scan_date || "-", PAYLOAD.as_of_override ? "歷史回放" : "最新港股收市"],
+      ["恒指 (HSI)", fmtNum(hsi.close, 1), regimeTxt + " · RSI14 " + fmtNum(hsi.rsi_14, 1)],
       [
-        "今日交易機會 (去重)",
+        "今日訊號",
         String(firedTrades),
-        "對應 " + ruleTrigCount + " 條規則觸發 · 有期權 " + (st.fired_optionable ?? 0) + "/" + (st.optionable_stocks ?? 0) + " 隻",
+        "觸發 " + ruleTrigCount + " 規則 · 期權股 " + (st.fired_optionable ?? 0) + "/" + (st.optionable_stocks ?? 0) + " 隻",
       ],
-      ["明日觀察名單", String(st.watchlist_count ?? 0), "差 1 日完成規則標的"],
-      ["活躍規則庫", String(st.total_active_rules ?? 0), "核心 + 原篩選候選規則"],
+      ["明日留意", String(st.watchlist_count ?? 0), "差 1 日達標股份"],
+      ["監察規則", String(st.total_active_rules ?? 0), "核心 + 候選規則"],
     ];
 
     for (const [label, value, sub] of kpis) {
@@ -201,9 +234,9 @@
       clearNode(footer);
       footer.hidden = false;
       footer.appendChild(
-        el("span", "", expanded ? `已顯示全部 ${rows.length} 筆` : `顯示前 ${limit} / 共 ${rows.length} 筆`)
+        el("span", "", expanded ? `已顯示全部 ${rows.length} 宗` : `顯示前 ${limit} / 共 ${rows.length} 宗`)
       );
-      const btn = el("button", "btn-ghost", expanded ? `收合至前 ${limit} 筆` : `展開全部 (${rows.length} 筆)`);
+      const btn = el("button", "btn-ghost", expanded ? `收起至前 ${limit} 宗` : `展開全部 (${rows.length} 宗)`);
       btn.type = "button";
       btn.addEventListener("click", () => {
         tableExpanded[tableId] = !expanded;
@@ -251,7 +284,7 @@
         else tbody.appendChild(r);
       }
       applyRowCap(tableId);
-      if (status) status.textContent = "已按 " + button.textContent.trim() + " 排序（" + rows.length + " 筆）";
+      if (status) status.textContent = "已按 " + button.textContent.trim() + " 排序（" + rows.length + " 宗）";
     }
 
     table.addEventListener("command", (event) => {
@@ -371,7 +404,7 @@
     // X-axis date labels + legend
     addEl("text", { x: padL, y: H - 6, fill: "#94a3b8", "font-size": 11 }, series[0].date);
     addEl("text", { x: W - padR, y: H - 6, fill: "#94a3b8", "font-size": 11, "text-anchor": "end" }, series[n - 1].date);
-    addEl("text", { x: padL, y: 15, fill: "#94a3b8", "font-size": 12 }, "青綠線: 收市價  |  黃虛線: 200天線  |  藍紫線: RSI-" + rule.rsi_n);
+    addEl("text", { x: padL, y: 15, fill: "#94a3b8", "font-size": 12 }, "青綠: 收市價  |  黃虛線: 200天線  |  紫線: RSI-" + rule.rsi_n);
 
     host.appendChild(svg);
   }
@@ -389,19 +422,19 @@
     const rule = item.rule;
     const titleWrap = el("div");
     titleWrap.appendChild(el("h2", "", `${item.code} ${item.stock_name} · HK$${fmtNum(item.close, 2)}`));
-    titleWrap.appendChild(el("div", "muted", `${rule.label_tc} | 觸發日 ${item.date} | 現價 ${item.trend_regime === "Above_200DMA" ? "高於200天線" : "低於200天線"}`));
+    titleWrap.appendChild(el("div", "muted", `${rule.label_tc} · 觸發日 ${item.date} · ${item.trend_regime === "Above_200DMA" ? "高於200天線" : "低於200天線"}`));
     head.appendChild(titleWrap);
 
     const badgeWrap = el("div", "detail-header-metrics");
     const [tTxt, tCls] = tierLabel(rule.tier);
     badgeWrap.appendChild(el("span", "tag-inline " + tCls, tTxt));
     if ((item.matched_rule_count || 1) > 1) {
-      badgeWrap.appendChild(el("span", "tag-inline warn", `同日共振 ${item.matched_rule_count} 條規則`));
+      badgeWrap.appendChild(el("span", "tag-inline warn", `共振 ${item.matched_rule_count} 規則`));
     }
     if (item.has_open_overlap) {
-      badgeWrap.appendChild(el("span", "tag-inline bad", "已有進行中持倉"));
+      badgeWrap.appendChild(el("span", "tag-inline bad", "已有持倉"));
     }
-    badgeWrap.appendChild(el("span", "tag-inline accent", "綜合評分 " + fmtNum(item.final_rank_score, 1)));
+    badgeWrap.appendChild(el("span", "tag-inline accent", "綜合分 " + fmtNum(item.final_rank_score, 1)));
     head.appendChild(badgeWrap);
 
     // Native <details> listing all confirming rules on same stock-day
@@ -412,7 +445,7 @@
       confHost.hidden = false;
       const det = el("details", "confluence-details");
       const periods = (item.matched_rsi_periods || []).map((p) => "RSI-" + p).join(" / ");
-      det.appendChild(el("summary", "", `展開查看同日觸發之全部 ${mDetails.length} 條共振規則（涵蓋 ${periods || "多週期"}）`));
+      det.appendChild(el("summary", "", `查看同日觸發之 ${mDetails.length} 條共振規則（${periods || "多週期"}）`));
       const ul = el("ul", "confluence-rule-list");
       for (const mr of mDetails) {
         const li = el("li", "confluence-rule-item");
@@ -444,14 +477,14 @@
     const cb = item.confidence_breakdown || {};
     const list = el("div", "ev-list");
     const evRows = [
-      ["策略歷史 / 後驗勝率", `${fmtPct(rule.hist_opt_win_rate_pct, 1, false)} → ${fmtPct(rule.posterior_win_pct, 1, false)}`],
-      ["10日正股超額 / 中位回報", `${fmtPct((rule.mean_excess_c2c_10d ?? 0) * 100, 2)} / ${fmtPct((rule.median_c2c_10d ?? 0) * 100, 2)}`],
-      ["歷史樣本數 (獨立日)", `${rule.n_events} 宗 (${rule.n_unique_dates} 日)`],
+      ["歷史 / 後驗勝率", `${fmtPct(rule.hist_opt_win_rate_pct, 1, false)} → ${fmtPct(rule.posterior_win_pct, 1, false)}`],
+      ["10日超額 / 中位回報", `${fmtPct((rule.mean_excess_c2c_10d ?? 0) * 100, 2)} / ${fmtPct((rule.median_c2c_10d ?? 0) * 100, 2)}`],
+      ["歷史樣本 (交易日)", `${rule.n_events} 宗 (${rule.n_unique_dates} 日)`],
       ["10日正股均回報 (P10/P90)", `${fmtPct(rule.mean_c2c_10d * 100, 2)} (${fmtPct((rule.p10_c2c_10d ?? 0) * 100, 1)} / ${fmtPct((rule.p90_c2c_10d ?? 0) * 100, 1)})`],
-      ["樣本外 (OOS) 表現", `${cb.oos_note || "-"}`],
-      ["市場狀態與聚類", `${cb.regime_note || "-"} | ${cb.clustering_note || ""}`],
-      ["信號信心總分 (0-100)", `${fmtNum(item.signal_confidence, 1)} (勝率超額${cb.hit_lift}+樣本${cb.sample_size}+OOS${cb.oos_consistency}+趨勢${cb.regime_match}+聚類${cb.clustering})`],
-      ["IV / HV 比率", item.iv_hv_ratio ? `${fmtNum(item.iv_hv_ratio, 2)} (IV ${fmtNum(item.iv_pct, 1)}% / HV ${fmtNum(item.hv_pct, 1)}%)` : "-"],
+      ["樣本外 (OOS)", `${cb.oos_note || "-"}`],
+      ["大市趨勢及聚類", `${cb.regime_note || "-"} | ${cb.clustering_note || ""}`],
+      ["信心總分 (0-100)", `${fmtNum(item.signal_confidence, 1)} (勝率超額${cb.hit_lift}+樣本${cb.sample_size}+OOS${cb.oos_consistency}+趨勢${cb.regime_match}+聚類${cb.clustering})`],
+      ["IV / HV", item.iv_hv_ratio ? `${fmtNum(item.iv_hv_ratio, 2)} (IV ${fmtNum(item.iv_pct, 1)}% / HV ${fmtNum(item.hv_pct, 1)}%)` : "-"],
     ];
     for (const [k, v] of evRows) {
       const box = el("div", "ev-item");
@@ -472,12 +505,12 @@
   }
 
   function renderOptionCards(item) {
-    document.getElementById("detail-adaptive-note").textContent = "Adaptive 智能結構指引：" + (item.adaptive_recommendation_tc || "");
+    document.getElementById("detail-adaptive-note").textContent = "結構建議：" + (item.adaptive_recommendation_tc || "");
     const cardsHost = document.getElementById("detail-option-cards");
     clearNode(cardsHost);
 
     if (!item.has_hk_options || !item.option_cards || item.option_cards.length === 0) {
-      cardsHost.appendChild(el("div", "empty-card", "此標的暫無港股上市期權，僅保留正股技術面觀察。"));
+      cardsHost.appendChild(el("div", "empty-card", "此股份暫無上市股票期權，僅作正股技術觀察。"));
       return;
     }
 
@@ -492,7 +525,7 @@
       titleBox.appendChild(el("strong", "", c.structure_tc));
       titleBox.appendChild(el("div", "muted", c.contract_code));
       top.appendChild(titleBox);
-      top.appendChild(el("span", "tag-inline " + (c.is_adaptive_primary ? "accent" : ""), c.is_adaptive_primary ? "Adaptive 首選 · " + c.option_worth_score + "分" : "備選 · " + c.option_worth_score + "分"));
+      top.appendChild(el("span", "tag-inline " + (c.is_adaptive_primary ? "accent" : ""), c.is_adaptive_primary ? "首選 · " + c.option_worth_score + "分" : "備選 · " + c.option_worth_score + "分"));
       card.appendChild(top);
 
       card.appendChild(el("div", "tag-inline " + (c.tradeable ? "good" : "warn"), c.quote_status));
@@ -500,15 +533,15 @@
       const dynLots = c.premium_per_lot_hkd > 0 ? Math.max(1, Math.floor(budgetHkd / c.premium_per_lot_hkd)) : 1;
       const mGrid = el("div", "opt-metrics-grid");
       const metrics = [
-        ["到期日 / DTE", `${c.expiry} (${c.dte}日)`],
+        ["到期 / DTE", `${c.expiry} (${c.dte}日)`],
         ["行使價", c.strike_short ? `${c.strike_long} / ${c.strike_short}` : String(c.strike_long)],
         ["Delta / 槓桿", `${fmtNum(c.delta, 2)}Δ / ${fmtNum(c.eff_leverage, 1)}x`],
-        [c.is_theoretical ? "理論價" : "買/賣中間價", `HK$${fmtNum(c.mid_or_theo, 3)}`],
-        ["每手期權金", `HK$${Number(c.premium_per_lot_hkd || 0).toLocaleString()} (${c.lot_size}股)`],
-        ["建議買入張數", `${dynLots} 張 (約HK$${Math.round(dynLots * c.premium_per_lot_hkd).toLocaleString()})`],
-        ["買賣價差%", c.spread_pct !== null ? fmtPct(c.spread_pct, 2, false) : "無報價"],
+        [c.is_theoretical ? "理論價" : "中間價", `HK$${fmtNum(c.mid_or_theo, 3)}`],
+        ["每張期權金", `HK$${Number(c.premium_per_lot_hkd || 0).toLocaleString()} (${c.lot_size}股)`],
+        ["建議張數", `${dynLots} 張 (約HK$${Math.round(dynLots * c.premium_per_lot_hkd).toLocaleString()})`],
+        ["買賣差價", c.spread_pct !== null ? fmtPct(c.spread_pct, 2, false) : "無即時報價"],
         ["打和點", `HK$${fmtNum(c.breakeven, 2)}`],
-        ["每日 Theta", fmtPct(c.theta_per_day_pct, 2)],
+        ["每日時間值 (Theta)", fmtPct(c.theta_per_day_pct, 2)],
       ];
       for (const [mk, mv] of metrics) {
         const mb = el("div", "opt-metric");
@@ -522,7 +555,7 @@
       const scenTbl = el("table", "scen-table");
       const sh = el("thead");
       const shr = el("tr");
-      ["第10日情境", "正股變幅", "期權預估價", "期權回報%"].forEach((h) => shr.appendChild(el("th", "", h)));
+      ["第10日情境", "正股變幅", "估算期權價", "估算回報"].forEach((h) => shr.appendChild(el("th", "", h)));
       sh.appendChild(shr);
       scenTbl.appendChild(sh);
       const sb = el("tbody");
@@ -538,7 +571,7 @@
       scenTbl.appendChild(sb);
       card.appendChild(scenTbl);
 
-      card.appendChild(el("div", "exit-box", "離場紀律：" + c.exit_plan_tc));
+      card.appendChild(el("div", "exit-box", "止賺止蝕：" + c.exit_plan_tc));
       cardsHost.appendChild(card);
     }
   }
@@ -561,19 +594,19 @@
 
     const tbody = document.getElementById("signals-tbody");
     clearNode(tbody);
-    document.getElementById("signals-count-label").textContent = `顯示 ${filtered.length} / 共 ${allSigs.length} 筆獨立交易機會`;
+    document.getElementById("signals-count-label").textContent = `顯示 ${filtered.length} / ${allSigs.length} 宗`;
 
     const emptyBox = document.getElementById("signals-empty-state");
     const tableSec = document.getElementById("signals-table-section");
 
     if (allSigs.length === 0) {
       emptyBox.hidden = false;
-      emptyBox.textContent = `掃描日 ${PAYLOAD.scan_date || ""}（最新交易日）全市場 109 隻成分股暫無觸發極端 RSI 規則（市況未達 ≥80 或 ≤20 持續門檻）。請查看下方「最近 10 個交易日觸發紀錄」，或切換至「觀察名單與極端值」預先追蹤接近門檻的港股。`;
+      emptyBox.textContent = `收市日 ${PAYLOAD.scan_date || ""}（最新交易日）全市場 109 隻成分股暫無觸發 RSI 極值規則（未達 ≥80 或 ≤20 持續門檻）。可查看下方「近 10 個交易日觸發紀錄」，或轉往「觀察名單與極值」留意接近達標股份。`;
       tableSec.hidden = true;
       document.getElementById("signal-detail-panel").hidden = true;
     } else if (filtered.length === 0) {
       emptyBox.hidden = false;
-      emptyBox.textContent = "目前篩選條件下沒有符合的信號（可嘗試取消「只顯示有港股期權標的」或降低最低信心分數）。";
+      emptyBox.textContent = "目前篩選條件下無符合訊號（可取消「只顯示有期權股份」或調低最低信心）。";
       tableSec.hidden = true;
       document.getElementById("signal-detail-panel").hidden = true;
     } else {
@@ -599,10 +632,10 @@
         if ((s.matched_rule_count || 1) > 1 || s.has_open_overlap) {
           const subRow = el("div", "cell-sub-row");
           if ((s.matched_rule_count || 1) > 1) {
-            subRow.appendChild(el("span", "tag-inline warn", `共振 ${s.matched_rule_count} 條規則`));
+            subRow.appendChild(el("span", "tag-inline warn", `共振 ${s.matched_rule_count} 規則`));
           }
           if (s.has_open_overlap) {
-            subRow.appendChild(el("span", "tag-inline bad", "已有進行中持倉"));
+            subRow.appendChild(el("span", "tag-inline bad", "已有持倉"));
           }
           c2.appendChild(subRow);
         }
@@ -645,10 +678,10 @@
         c10.appendChild(el("strong", "", fmtNum(s.final_rank_score, 1)));
         tr.appendChild(c10);
 
-        let optStatus = "無港股期權 (僅正股)";
+        let optStatus = "僅正股";
         let optCls = "";
         if (s.has_hk_options) {
-          optStatus = "EOD 理論 BSM";
+          optStatus = "BSM 估算";
           optCls = "accent";
         }
         const c11 = el("td");
@@ -679,7 +712,7 @@
     clearNode(recBody);
     if (recents.length > 0) {
       recSec.hidden = false;
-      document.getElementById("recent-count-label").textContent = `${recents.length} 筆近期獨立觸發`;
+      document.getElementById("recent-count-label").textContent = `${recents.length} 宗`;
       for (const rh of recents) {
         const tr = el("tr");
         const td0 = el("td", "", rh.date); td0.dataset.value = rh.date; tr.appendChild(td0);
@@ -689,7 +722,7 @@
         td2.appendChild(el("span", "", rh.rule_label_tc));
         if ((rh.matched_rule_count || 1) > 1) {
           const sr = el("div", "cell-sub-row");
-          sr.appendChild(el("span", "tag-inline warn", `共振 ${rh.matched_rule_count} 條`));
+          sr.appendChild(el("span", "tag-inline warn", `共振 ${rh.matched_rule_count} 規則`));
           td2.appendChild(sr);
         }
         tr.appendChild(td2);
@@ -700,7 +733,7 @@
         const td5 = el("td", "", fmtNum(rh.rsi_value, 1)); td5.dataset.value = rh.rsi_value ?? ""; tr.appendChild(td5);
         const td6 = el("td", "pos", fmtPct(rh.posterior_win_pct, 1, false)); td6.dataset.value = rh.posterior_win_pct ?? ""; tr.appendChild(td6);
         const td7 = el("td", excessClass(rh.mean_excess_c2c_10d_pct, rh.direction), fmtPct(rh.mean_excess_c2c_10d_pct, 2)); td7.dataset.value = rh.mean_excess_c2c_10d_pct ?? ""; tr.appendChild(td7);
-        const optTxt = rh.has_hk_options ? "有期權" : "無期權";
+        const optTxt = rh.has_hk_options ? "有期權" : "無";
         const td8 = el("td"); td8.dataset.value = optTxt; td8.appendChild(el("span", "tag-inline " + (rh.has_hk_options ? "accent" : ""), optTxt)); tr.appendChild(td8);
         recBody.appendChild(tr);
       }
@@ -714,7 +747,7 @@
   // ---- Tab 2: Watchlist & Extremes ----
   function renderWatchlistTab() {
     const watch = PAYLOAD.watchlist || [];
-    document.getElementById("watch-count-label").textContent = `${watch.length} 隻接近觸發`;
+    document.getElementById("watch-count-label").textContent = `${watch.length} 隻接近達標`;
     document.getElementById("watch-empty").hidden = watch.length > 0;
     document.getElementById("watch-table-wrap").hidden = watch.length === 0;
 
@@ -730,7 +763,7 @@
       const td4 = el("td", "wrap-cell", w.near_reason); td4.dataset.value = w.near_reason; tr.appendChild(td4);
       const wPost = r.posterior_win_pct ?? r.hist_opt_win_rate_pct;
       const td5 = el("td", "pos", fmtPct(wPost, 1, false)); td5.dataset.value = wPost ?? ""; tr.appendChild(td5);
-      const wOptTxt = w.has_hk_options ? "有期權" : "無期權";
+      const wOptTxt = w.has_hk_options ? "有期權" : "無";
       const td6 = el("td"); td6.dataset.value = wOptTxt; td6.appendChild(el("span", "tag-inline " + (w.has_hk_options ? "accent" : ""), wOptTxt)); tr.appendChild(td6);
       wbody.appendChild(tr);
     }
@@ -768,13 +801,13 @@
     clearNode(kpiHost);
     const items = [
       [
-        "累計獨立交易 (已去重)",
+        "累計交易 (去重)",
         String(sum.total_logged ?? 0),
-        `進行中 ${sum.open_count ?? 0} / 已結算 ${sum.closed_count ?? 0} (對應 ${sum.total_rule_triggers ?? sum.total_logged ?? 0} 條規則觸發)`,
+        `持倉中 ${sum.open_count ?? 0} / 已平倉 ${sum.closed_count ?? 0}（觸發 ${sum.total_rule_triggers ?? sum.total_logged ?? 0} 規則）`,
       ],
-      ["預測 vs 實際出場勝率", `${fmtPct(sum.pred_win_rate_avg_pct, 1, false)} / ${fmtPct(sum.actual_win_rate_pct, 1, false)}`, "按去重交易扣價差淨回報 > 0% 計"],
-      ["預測 vs 實際期權淨回報", `${fmtPct(sum.pred_mean_opt_net_ret_pct, 1)} / ${fmtPct(sum.actual_mean_opt_net_ret_pct, 1)}`, "期權+50%止賺 / -40%止損 / 10日"],
-      ["Brier 勝率校準分數", sum.mean_brier_score !== null && sum.mean_brier_score !== undefined ? fmtNum(sum.mean_brier_score, 4) : "-", "獨立交易口徑 · 越接近 0 越準確"],
+      ["預測 / 實際勝率", `${fmtPct(sum.pred_win_rate_avg_pct, 1, false)} / ${fmtPct(sum.actual_win_rate_pct, 1, false)}`, "已平倉扣差價淨回報 > 0%"],
+      ["預測 / 實際淨回報", `${fmtPct(sum.pred_mean_opt_net_ret_pct, 1)} / ${fmtPct(sum.actual_mean_opt_net_ret_pct, 1)}`, "期權 +50% 止賺 / -40% 止蝕 / 10日"],
+      ["Brier 校準分", sum.mean_brier_score !== null && sum.mean_brier_score !== undefined ? fmtNum(sum.mean_brier_score, 4) : "-", "越近 0 越準確"],
     ];
     for (const [k, v, sub] of items) {
       const cell = el("div", "kpi-cell");
@@ -793,21 +826,21 @@
 
     const cmpGrid = el("div", "compare-grid");
     const buckets = [
-      ["單一規則觸發 (matched = 1)", sBkt],
-      ["多規則共振觸發 (matched ≥ 2)", mBkt],
+      ["單一規則 (1 條)", sBkt],
+      ["多規則共振 (≥2 條)", mBkt],
     ];
     for (const [title, bkt] of buckets) {
       const col = el("div", "compare-col");
       const head = el("div", "compare-col-head");
       head.appendChild(el("span", "", title));
-      head.appendChild(el("span", "tag-inline accent", `${bkt.count ?? 0} 筆已結算`));
+      head.appendChild(el("span", "tag-inline accent", `${bkt.count ?? 0} 宗已平倉`));
       col.appendChild(head);
 
       const stats = el("div", "compare-stats");
       const pairs = [
-        ["實測出場勝率", fmtPct(bkt.win_rate_pct, 1, false)],
-        ["平均期權淨回報", fmtPct(bkt.mean_opt_net_ret_pct, 2)],
-        ["Brier 分數", bkt.mean_brier_score !== null && bkt.mean_brier_score !== undefined ? fmtNum(bkt.mean_brier_score, 4) : "-"],
+        ["實際勝率", fmtPct(bkt.win_rate_pct, 1, false)],
+        ["平均淨回報", fmtPct(bkt.mean_opt_net_ret_pct, 2)],
+        ["Brier 分", bkt.mean_brier_score !== null && bkt.mean_brier_score !== undefined ? fmtNum(bkt.mean_brier_score, 4) : "-"],
       ];
       for (const [pk, pv] of pairs) {
         const box = el("div");
@@ -820,14 +853,14 @@
     }
     cmpHost.appendChild(cmpGrid);
 
-    let cmpTakeaway = "待累積更多已結算交易後比較單一規則與多規則共振之實戰差異。";
+    let cmpTakeaway = "待累積更多已平倉交易再比較單一與多規則共振差異。";
     if ((sBkt.count || 0) > 0 && (mBkt.count || 0) > 0) {
       const winDiff = Number(mBkt.win_rate_pct) - Number(sBkt.win_rate_pct);
       const retDiff = Number(mBkt.mean_opt_net_ret_pct) - Number(sBkt.mean_opt_net_ret_pct);
       if (winDiff >= 2.0 && retDiff > 0) {
-        cmpTakeaway = `實證顯示多規則共振組目前表現較優（勝率 ${winDiff >= 0 ? "+" : ""}${winDiff.toFixed(1)}pp，均回報 ${retDiff >= 0 ? "+" : ""}${retDiff.toFixed(2)}%）；仍維持單筆交易注碼，不重複加注。`;
+        cmpTakeaway = `實證顯示共振組目前表現較佳（勝率 ${winDiff >= 0 ? "+" : ""}${winDiff.toFixed(1)}pp，均回報 ${retDiff >= 0 ? "+" : ""}${retDiff.toFixed(2)}%）；仍維持單注注碼，不重複加注。`;
       } else {
-        cmpTakeaway = `注意：目前實證顯示多規則共振組未優於單一規則組（勝率 ${winDiff >= 0 ? "+" : ""}${winDiff.toFixed(1)}pp，均回報 ${retDiff >= 0 ? "+" : ""}${retDiff.toFixed(2)}%），主因多數規則屬同源 RSI 變體且急跌日容易同時觸發；建議把「共振數」視為參考而非加倍注碼依據。`;
+        cmpTakeaway = `留意：共振組暫未勝過單一規則組（勝率 ${winDiff >= 0 ? "+" : ""}${winDiff.toFixed(1)}pp，均回報 ${retDiff >= 0 ? "+" : ""}${retDiff.toFixed(2)}%），因急跌日多個同源 RSI 變體易齊發，共振數僅作參考，切勿加注。`;
       }
     }
     cmpHost.appendChild(el("p", "compare-takeaway", cmpTakeaway));
@@ -835,15 +868,15 @@
     const govEl = document.getElementById("governance-summary");
     clearNode(govEl);
     const lc = learn.lifecycle_counts || {};
-    govEl.appendChild(el("p", "", `目前規則生命週期分佈：核心 ${lc.core ?? 0} 條、候選 ${lc.candidate ?? 0} 條、小樣本 ${lc.small_sample ?? 0} 條、觀察降級 ${lc.watchlist ?? 0} 條、淘汰 ${lc.retired ?? 0} 條。`));
+    govEl.appendChild(el("p", "", `規則狀態分佈：核心 ${lc.core ?? 0}、候選 ${lc.candidate ?? 0}、小樣本 ${lc.small_sample ?? 0}、觀察中 ${lc.watchlist ?? 0}、淘汰 ${lc.retired ?? 0}。`));
     if (wd.ready) {
       const corrStr = Object.entries(wd.correlations || {}).map(([k, v]) => `${k}: ${v >= 0 ? "+" : ""}${v}`).join(" | ");
-      govEl.appendChild(el("p", "pos", `已累積 ${wd.closed_n} 筆已結算去重交易（達 ≥30 筆門檻），各子分數與追蹤淨期權回報 Spearman 相關性：${corrStr}`));
+      govEl.appendChild(el("p", "pos", `已累積 ${wd.closed_n} 宗已平倉交易（達 ≥30 宗門檻），各子分數與實測淨回報 Spearman 相關性：${corrStr}`));
     } else {
-      govEl.appendChild(el("p", "muted", `目前累積 ${wd.closed_n ?? 0} 筆已結算去重交易，達 30 筆後將自動啟動子分數權重 Spearman 校準建議。候選規則追蹤 ≥15 筆（≥8 日）、貝葉斯後驗勝率 ≥60% 且期權淨回報為正將自動晉升核心；若後驗勝率 <45%、均值 <-5% 或偏差 <-15pp 則降級觀察。`));
+      govEl.appendChild(el("p", "muted", `目前累積 ${wd.closed_n ?? 0} 宗已平倉交易，達 30 宗後會啟動子分數權重 Spearman 校準。候選規則追蹤 ≥15 宗（≥8 日）、後驗勝率 ≥60% 且淨回報為正即晉升核心；若後驗勝率 <45%、均回報 <-5% 或偏差 <-15pp 則降級觀察。`));
     }
 
-    document.getElementById("outcomes-count-label").textContent = `${outcomes.length} 筆去重交易紀錄`;
+    document.getElementById("outcomes-count-label").textContent = `${outcomes.length} 宗`;
     document.getElementById("outcomes-empty").hidden = outcomes.length > 0;
     document.getElementById("outcomes-table-wrap").hidden = outcomes.length === 0;
 
@@ -856,11 +889,11 @@
 
       const t2 = el("td", "wrap-cell");
       t2.dataset.value = o.rule_id;
-      t2.appendChild(el("div", "", `${o.rule_id} (${o.primary_structure})`));
+      t2.appendChild(el("div", "", `${o.rule_id} (${formatStructureName(o.primary_structure)})`));
       const mCnt = Number(o.matched_rule_count || 1);
       if (mCnt > 1 && o.matched_rule_ids) {
         const det = el("details", "confluence-details inline-details");
-        det.appendChild(el("summary", "", `同日共振 ${mCnt} 條規則`));
+        det.appendChild(el("summary", "", `共振 ${mCnt} 規則`));
         const listText = String(o.matched_rule_ids).split("|").join("、");
         det.appendChild(el("div", "muted", listText));
         t2.appendChild(det);
@@ -868,7 +901,7 @@
       tr.appendChild(t2);
 
       const t3 = el("td", "", fmtPct(o.pred_opt_win_prob_pct, 1, false)); t3.dataset.value = o.pred_opt_win_prob_pct ?? ""; tr.appendChild(t3);
-      const winTxt = o.actual_opt_win === 1 ? "獲利 (1)" : o.actual_opt_win === 0 ? "虧損 (0)" : "進行中";
+      const winTxt = o.actual_opt_win === 1 ? "勝 (1)" : o.actual_opt_win === 0 ? "負 (0)" : "持倉中";
       const t4 = el("td", o.actual_opt_win === 1 ? "pos" : o.actual_opt_win === 0 ? "neg" : "muted", winTxt);
       t4.dataset.value = o.actual_opt_win === 1 ? 1 : o.actual_opt_win === 0 ? 0 : -1;
       tr.appendChild(t4);
@@ -876,9 +909,12 @@
       const t6 = el("td", (o.actual_opt_ret_net_pct ?? 0) >= 0 ? "pos" : "neg", fmtPct(o.actual_opt_ret_net_pct, 1)); t6.dataset.value = o.actual_opt_ret_net_pct ?? ""; tr.appendChild(t6);
       const t7 = el("td", "", `${fmtPct(o.actual_mfe_pct, 1)} / ${fmtPct(o.actual_mae_pct, 1)}`); t7.dataset.value = o.actual_mfe_pct ?? ""; tr.appendChild(t7);
       const t8 = el("td", "wrap-cell");
-      t8.dataset.value = `${o.status} ${o.exit_reason || ""}`;
-      t8.appendChild(el("div", "", o.status));
-      t8.appendChild(el("div", "muted", `${o.exit_reason || ""} · ${o.pricing_source || "BSM"}`));
+      const statusTxt = formatOutcomeStatus(o.status);
+      const reasonTxt = formatExitReason(o.exit_reason);
+      const priceTxt = formatPricingSource(o.pricing_source);
+      t8.dataset.value = `${statusTxt} ${reasonTxt}`;
+      t8.appendChild(el("div", "", statusTxt));
+      t8.appendChild(el("div", "muted", `${reasonTxt} · ${priceTxt}`));
       tr.appendChild(t8);
       obody.appendChild(tr);
     }
@@ -889,7 +925,7 @@
     const trackedRules = (PAYLOAD.rule_registry || []).filter((r) => (r.live_n || 0) > 0);
     if (trackedRules.length === 0) {
       const tr = el("tr");
-      const td = el("td", "muted", "暫無已有推薦追蹤紀錄的規則");
+      const td = el("td", "muted", "暫無已追蹤規則");
       td.colSpan = 8;
       tr.appendChild(td);
       tbodyTracked.appendChild(tr);
@@ -901,7 +937,7 @@
         const tdSt = el("td"); tdSt.dataset.value = stTxt; tdSt.appendChild(el("span", "tag-inline " + stCls, stTxt)); tr.appendChild(tdSt);
         const c2 = el("td", "", fmtPct(r.hist_opt_win_rate_pct, 1, false)); c2.dataset.value = r.hist_opt_win_rate_pct ?? ""; tr.appendChild(c2);
         const c3 = el("td", "", `${r.live_n} (${r.live_closed_n})`); c3.dataset.value = r.live_n ?? 0; tr.appendChild(c3);
-        const c4 = el("td", "", r.live_win_rate_pct !== null && r.live_win_rate_pct !== undefined ? fmtPct(r.live_win_rate_pct, 1, false) : "進行中");
+        const c4 = el("td", "", r.live_win_rate_pct !== null && r.live_win_rate_pct !== undefined ? fmtPct(r.live_win_rate_pct, 1, false) : "持倉中");
         c4.dataset.value = r.live_win_rate_pct ?? -1;
         tr.appendChild(c4);
         const c5 = el("td", "pos", fmtPct(r.posterior_win_pct, 1, false)); c5.dataset.value = r.posterior_win_pct ?? ""; tr.appendChild(c5);
@@ -927,7 +963,7 @@
       return true;
     });
 
-    document.getElementById("registry-count-label").textContent = `顯示 ${rules.length} / 總計 ${(PAYLOAD.rule_registry || []).length} 條`;
+    document.getElementById("registry-count-label").textContent = `顯示 ${rules.length} / 共 ${(PAYLOAD.rule_registry || []).length} 條`;
     const rbody = document.getElementById("registry-tbody");
     clearNode(rbody);
     for (const r of rules) {
@@ -971,8 +1007,8 @@
       btn.disabled = true;
       msg.className = "refresh-msg ok";
       msg.textContent = isHttp
-        ? "港股交易日 16:45 HKT 自動更新 (GitHub Actions)"
-        : "靜態 HTML 檢視（執行 start_eod_dashboard.bat 可手動刷新）";
+        ? "港股交易日 16:45 HKT 自動更新"
+        : "靜態報告（開 start_eod_dashboard.bat 可手動更新）";
       return;
     }
 
@@ -985,10 +1021,10 @@
     function renderRefreshingState(customMsg) {
       const elapsedSec = refreshStartMs > 0 ? Math.floor((Date.now() - refreshStartMs) / 1000) : 0;
       btn.disabled = true;
-      btn.textContent = elapsedSec > 0 ? `刷新中 (${elapsedSec}s)...` : "刷新中 (Yahoo / HKEX EOD)...";
+      btn.textContent = elapsedSec > 0 ? `更新中 (${elapsedSec}s)...` : "更新中...";
       msg.className = "refresh-msg";
       msg.textContent =
-        customMsg || "正在向 Yahoo Finance（及 HKEX 備援）抓取最新收市數據，約需 15–30 秒，請稍候...";
+        customMsg || "正從 Yahoo / HKEX 抓取最新收市價，約需 15–30 秒...";
     }
 
     async function checkStatus() {
@@ -1004,19 +1040,19 @@
         }
         if (st.busy) {
           btn.disabled = true;
-          btn.textContent = "背景刷新中...";
+          btn.textContent = "背景更新中...";
           msg.className = "refresh-msg";
-          msg.textContent = "伺服器正在更新 EOD 數據，請稍候...";
+          msg.textContent = "正更新收市數據，請稍候...";
           return;
         }
         btn.disabled = false;
-        btn.textContent = "立即刷新收市數據 (Yahoo EOD)";
+        btn.textContent = "更新收市數據";
         if (lastResultNote) {
           msg.className = "refresh-msg " + lastResultNote.cls;
           msg.textContent = lastResultNote.text;
         } else {
           msg.className = "refresh-msg ok";
-          msg.textContent = `本地 EOD 就緒 (${st.scan_date || "-"})`;
+          msg.textContent = `就緒 (${st.scan_date || "-"})`;
         }
       } catch (_) {
         liveServerReady = false;
@@ -1039,7 +1075,7 @@
         if (!res.ok || !data.ok) {
           lastResultNote = {
             cls: "err",
-            text: data.error || "刷新失敗",
+            text: data.error || "更新失敗",
           };
           return;
         }

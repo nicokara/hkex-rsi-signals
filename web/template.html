@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>港股 RSI 極值信號與理論期權儀表板 | 免費 EOD 量化版</title>
+  <title>港股 RSI 期權訊號板 | 收市量化</title>
   <style>
 /* __INLINE_CSS__ */
   </style>
@@ -12,66 +12,66 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-block">
-        <h1>港股 RSI 極值信號與理論期權儀表板 (免費 EOD)</h1>
-        <p class="subtitle">Yahoo Finance + HKEX 官方收市數據 (100% 免費 EOD 版) · Adaptive 20日實現波幅 BSM 理論期權 · 推薦對比現實學習框架</p>
+        <h1>港股 RSI 期權訊號板</h1>
+        <p class="subtitle">Yahoo / HKEX 收市數據 · BSM 理論期權估算 · 實戰覆盤追蹤</p>
       </div>
       <div class="header-actions">
-        <div class="header-meta" id="header-meta" aria-label="系統連線與更新狀態">
+        <div class="header-meta" id="header-meta" aria-label="連線及更新狀態">
           <span class="conn-indicator" id="eod-live-status"></span>
           <span class="meta-sep" aria-hidden="true"></span>
           <span class="meta-time" id="header-updated-at"></span>
         </div>
         <div class="refresh-controls">
-          <button type="button" id="btn-refresh" class="btn-refresh">立即刷新數據</button>
+          <button type="button" id="btn-refresh" class="btn-refresh">更新收市數據</button>
           <span id="refresh-msg" class="refresh-msg" role="status"></span>
         </div>
       </div>
     </div>
-    <section class="kpi-rail" id="kpi-strip" aria-label="市場與掃描關鍵指標"></section>
+    <section class="kpi-rail" id="kpi-strip" aria-label="大市及掃描指標"></section>
   </header>
 
   <main class="app-main">
     <div class="tabs-shell">
-      <div class="tablist" role="tablist" aria-label="儀表板分頁" id="main-tablist">
-        <button type="button" role="tab" id="tab-signals" aria-selected="true" tabindex="0">今日信號與期權推薦</button>
-        <button type="button" role="tab" id="tab-watchlist" aria-selected="false" tabindex="-1">觀察名單與極端值</button>
-        <button type="button" role="tab" id="tab-learning" aria-selected="false" tabindex="-1">覆盤與學習框架</button>
-        <button type="button" role="tab" id="tab-registry" aria-selected="false" tabindex="-1">規則庫總覽 (原篩選標準)</button>
+      <div class="tablist" role="tablist" aria-label="訊號板分頁" id="main-tablist">
+        <button type="button" role="tab" id="tab-signals" aria-selected="true" tabindex="0">今日訊號與期權</button>
+        <button type="button" role="tab" id="tab-watchlist" aria-selected="false" tabindex="-1">觀察名單與極值</button>
+        <button type="button" role="tab" id="tab-learning" aria-selected="false" tabindex="-1">覆盤與學習</button>
+        <button type="button" role="tab" id="tab-registry" aria-selected="false" tabindex="-1">規則庫總覽</button>
       </div>
 
       <!-- Tab 1: Signals & Options -->
       <div role="tabpanel" id="panel-signals" aria-labelledby="tab-signals" tabindex="0">
         <div class="panel-body">
           <details class="notice-disclosure" id="fdr-notice-wrap">
-            <summary id="fdr-notice-summary">統計顯著性與研究用途提示（按此展開詳情）</summary>
+            <summary id="fdr-notice-summary">統計顯著性及研究提示（展開）</summary>
             <div id="fdr-notice" class="notice-detail-body"></div>
           </details>
 
-          <search class="filter-bar" aria-label="信號篩選與注碼設定">
+          <search class="filter-bar" aria-label="訊號篩選">
             <div class="filter-group">
               <label for="filter-direction">方向</label>
               <select id="filter-direction">
-                <option value="ALL">全部方向</option>
-                <option value="Low">超賣反彈 (認購 Call)</option>
-                <option value="High">超買回落 (認沽 Put)</option>
+                <option value="ALL">全部</option>
+                <option value="Low">超賣買 Call</option>
+                <option value="High">超買買 Put</option>
               </select>
             </div>
             <div class="filter-group">
-              <label for="filter-tier">規則級別</label>
+              <label for="filter-tier">級別</label>
               <select id="filter-tier">
-                <option value="ALL">全部級別</option>
-                <option value="core">核心驗證 (Core)</option>
-                <option value="candidate">候選規則 (n≥30)</option>
-                <option value="small_sample">小樣本觀察 (n&lt;30)</option>
+                <option value="ALL">全部</option>
+                <option value="core">核心</option>
+                <option value="candidate">候選 (n≥30)</option>
+                <option value="small_sample">小樣本 (n&lt;30)</option>
               </select>
             </div>
             <div class="filter-group">
-              <label for="filter-min-conf">最低信心分數</label>
+              <label for="filter-min-conf">最低信心</label>
               <input type="number" id="filter-min-conf" min="0" max="100" step="5" value="0">
             </div>
             <div class="filter-group checkbox-group">
               <input type="checkbox" id="filter-options-only" checked>
-              <label for="filter-options-only">只顯示有港股期權標的</label>
+              <label for="filter-options-only">只顯示有期權股份</label>
             </div>
           </search>
 
@@ -79,7 +79,7 @@
 
           <div class="table-section" id="signals-table-section">
             <div class="section-head">
-              <h2 id="signals-caption">今日觸發交易機會（同日同股同向已去重）</h2>
+              <h2 id="signals-caption">今日觸發訊號（同日同股同向已去重）</h2>
               <span class="meta-count" id="signals-count-label"></span>
             </div>
             <div tabindex="0" role="region" aria-labelledby="signals-caption" class="table-wrapper">
@@ -87,17 +87,17 @@
                 <caption class="sr-only">今日觸發 RSI 規則之港股及期權評分清單</caption>
                 <thead>
                   <tr>
-                    <th scope="col" data-type="text"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">代號 / 股票</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">主推薦規則 / 共振</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">代號 / 股份</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">主規則 / 共振</button></th>
                     <th scope="col" data-type="text"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">級別</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">RSI 值</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">後驗勝率%</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">10日超額%</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">IV / HV</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">信心分數</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">RSI</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">後驗勝率</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">10日超額</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">IV/HV</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">信心分</button></th>
                     <th scope="col" data-type="number"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">期權值博</button></th>
-                    <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">綜合評分</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">期權估算狀態</button></th>
+                    <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">綜合分</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="signals-table" command="--sort" aria-description="可排序">期權估算</button></th>
                   </tr>
                 </thead>
                 <tbody id="signals-tbody"></tbody>
@@ -105,29 +105,29 @@
             </div>
           </div>
 
-          <section id="signal-detail-panel" class="detail-panel" aria-label="個股與期權詳細分析" hidden>
+          <section id="signal-detail-panel" class="detail-panel" aria-label="個股及期權詳細分析" hidden>
             <div class="detail-header" id="detail-header"></div>
             <div id="detail-confluence-host" hidden></div>
             <div class="detail-grid">
               <div class="detail-pane" id="detail-chart-card">
-                <h3>近 120 日走勢與 Wilder RSI 指標</h3>
+                <h3>近 120 日走勢及 Wilder RSI</h3>
                 <div id="detail-svg-host" class="svg-host"></div>
               </div>
               <div class="detail-pane" id="detail-evidence-card">
-                <h3>歷史實證與信心分數拆解</h3>
+                <h3>歷史實證及信心拆解</h3>
                 <div id="detail-evidence-body"></div>
               </div>
             </div>
             <div class="option-cards-section">
               <div class="option-cards-head">
-                <h3>理論股票期權策略 (BSM 估算)</h3>
+                <h3>理論期權策略 (BSM)</h3>
                 <div class="sizing-bar" aria-label="期權注碼試算">
                   <div class="filter-group">
-                    <label for="cfg-capital">組合本金 (HK$)</label>
+                    <label for="cfg-capital">本金 (HK$)</label>
                     <input type="number" id="cfg-capital" min="50000" step="50000" value="1000000">
                   </div>
                   <div class="filter-group">
-                    <label for="cfg-alloc">單筆預算比例 (%)</label>
+                    <label for="cfg-alloc">單注比例 (%)</label>
                     <input type="number" id="cfg-alloc" min="0.5" max="10" step="0.5" value="2.0">
                   </div>
                 </div>
@@ -136,31 +136,31 @@
               <div id="detail-adaptive-note" class="adaptive-banner"></div>
               <div id="detail-option-cards" class="option-cards-grid"></div>
               <details class="notice-disclosure deriv-risk-note">
-                <summary>免費 EOD 理論期權定價與離場紀律說明（按此展開）</summary>
-                <div class="notice-detail-body">本免費 EOD 版本不含即時衍生品盤口，所有期權策略均按收市前復權價 (QFQ)、20 日實現波幅 × 1.08 作為理論引伸波幅代理 (IV Proxy)，並以 Black-Scholes-Merton 模型試算 ~135DTE 合約與損益情境。覆盤及離場統一採用研究驗證之 <strong>OptTP50_SL40_H10</strong> 紀律（期權 +50% 止賺、-40% 硬止損、滿 10 交易日時間止損）。</div>
+                <summary>期權理論定價及止賺止蝕說明（展開）</summary>
+                <div class="notice-detail-body">本工具採用收市前復權價 (QFQ) 及 20 日歷史波幅 × 1.08 作引伸波幅代理 (IV Proxy)，以 Black-Scholes-Merton 模型估算 ~135DTE 合約及損益，不含即時盤口報價。覆盤及離場統一採用 <strong>OptTP50_SL40_H10</strong> 紀律（期權 +50% 止賺、-40% 止蝕、滿 10 個交易日平倉）。</div>
               </details>
             </div>
           </section>
 
           <section id="recent-hits-section" class="table-section" hidden>
             <div class="section-head">
-              <h2 id="recent-caption">最近 10 個交易日觸發參考紀錄（按同日同股同向去重）</h2>
+              <h2 id="recent-caption">近 10 個交易日觸發紀錄（同日同股已去重）</h2>
               <span class="meta-count" id="recent-count-label"></span>
             </div>
             <div tabindex="0" role="region" aria-labelledby="recent-caption" class="table-wrapper">
               <table id="recent-table">
-                <caption class="sr-only">最近 10 個交易日曾經觸發之高勝率信號</caption>
+                <caption class="sr-only">近 10 個交易日曾經觸發之高勝率訊號</caption>
                 <thead>
                   <tr>
                     <th scope="col" data-type="text"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">日期</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">代號 / 股票</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">代號 / 股份</button></th>
                     <th scope="col" data-type="text"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">主規則 / 共振</button></th>
                     <th scope="col" data-type="text"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">級別</button></th>
                     <th scope="col" data-type="number"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">收市價</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">RSI 值</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">後驗勝率%</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">10日超額%</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">港股期權</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">RSI</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">後驗勝率</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">10日超額</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="recent-table" command="--sort" aria-description="可排序">股票期權</button></th>
                   </tr>
                 </thead>
                 <tbody id="recent-tbody"></tbody>
@@ -176,21 +176,21 @@
         <div class="panel-body">
           <div class="table-section">
             <div class="section-head">
-              <h2 id="watch-caption">明日差一步觸發觀察名單（Near-Trigger Watchlist）</h2>
+              <h2 id="watch-caption">明日差一步觸發名單</h2>
               <span class="meta-count" id="watch-count-label"></span>
             </div>
-            <div id="watch-empty" class="empty-card" hidden>今日暫無「差 1 日完成規則」之標的，可參考下方全市場 RSI 極端榜。</div>
+            <div id="watch-empty" class="empty-card" hidden>今日暫無「差 1 日達標」股份，可參考下方 RSI 極值榜。</div>
             <div tabindex="0" role="region" aria-labelledby="watch-caption" class="table-wrapper" id="watch-table-wrap">
               <table id="watch-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-type="text"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">代號 / 股票</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">代號 / 股份</button></th>
                     <th scope="col" data-type="text"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">目標規則</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">現價</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">目前 RSI</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">觸發條件說明</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">策略後驗勝率%</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">港股期權</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">收市價</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">現時 RSI</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">觸發條件</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">後驗勝率</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="watch-table" command="--sort" aria-description="可排序">股票期權</button></th>
                   </tr>
                 </thead>
                 <tbody id="watch-tbody"></tbody>
@@ -201,14 +201,14 @@
           <div class="extremes-grid">
             <div class="table-section">
               <div class="section-head">
-                <h2>全成分股即時最低 RSI-9（潛在超賣認購前哨）</h2>
+                <h2>最低 RSI-9（潛在超賣買 Call）</h2>
               </div>
               <div tabindex="0" role="region" aria-label="最低 RSI-9 榜單" class="table-wrapper compact">
                 <table id="low-ext-table">
                   <thead>
                     <tr>
-                      <th scope="col" data-type="text"><button type="button" commandfor="low-ext-table" command="--sort" aria-description="可排序">代號 / 股票</button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="low-ext-table" command="--sort" aria-description="可排序">現價</button></th>
+                      <th scope="col" data-type="text"><button type="button" commandfor="low-ext-table" command="--sort" aria-description="可排序">代號 / 股份</button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="low-ext-table" command="--sort" aria-description="可排序">收市價</button></th>
                       <th scope="col" data-type="number"><button type="button" commandfor="low-ext-table" command="--sort" aria-description="可排序">RSI-6</button></th>
                       <th scope="col" data-type="number"><button type="button" commandfor="low-ext-table" command="--sort" aria-description="可排序">RSI-9</button></th>
                       <th scope="col" data-type="number"><button type="button" commandfor="low-ext-table" command="--sort" aria-description="可排序">RSI-14</button></th>
@@ -221,14 +221,14 @@
             </div>
             <div class="table-section">
               <div class="section-head">
-                <h2>全成分股即時最高 RSI-14（潛在超買認沽前哨）</h2>
+                <h2>最高 RSI-14（潛在超買買 Put）</h2>
               </div>
               <div tabindex="0" role="region" aria-label="最高 RSI-14 榜單" class="table-wrapper compact">
                 <table id="high-ext-table">
                   <thead>
                     <tr>
-                      <th scope="col" data-type="text"><button type="button" commandfor="high-ext-table" command="--sort" aria-description="可排序">代號 / 股票</button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="high-ext-table" command="--sort" aria-description="可排序">現價</button></th>
+                      <th scope="col" data-type="text"><button type="button" commandfor="high-ext-table" command="--sort" aria-description="可排序">代號 / 股份</button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="high-ext-table" command="--sort" aria-description="可排序">收市價</button></th>
                       <th scope="col" data-type="number"><button type="button" commandfor="high-ext-table" command="--sort" aria-description="可排序">RSI-6</button></th>
                       <th scope="col" data-type="number"><button type="button" commandfor="high-ext-table" command="--sort" aria-description="可排序">RSI-9</button></th>
                       <th scope="col" data-type="number"><button type="button" commandfor="high-ext-table" command="--sort" aria-description="可排序">RSI-14</button></th>
@@ -250,38 +250,38 @@
 
           <section class="table-section" id="confluence-compare-box" aria-labelledby="confluence-compare-heading">
             <div class="section-head">
-              <h2 id="confluence-compare-heading">單一規則 vs 多規則共振實證對比（已去重獨立交易）</h2>
-              <span class="meta-count">檢驗多規則同時觸發是否提升實際勝率與淨回報</span>
+              <h2 id="confluence-compare-heading">單一規則 vs 多規則共振對比（去重交易）</h2>
+              <span class="meta-count">比較多規則同時觸發有否提升勝率及淨回報</span>
             </div>
             <div id="confluence-compare-body"></div>
           </section>
 
           <section class="table-section governance-box" id="governance-box" aria-labelledby="governance-heading">
             <div class="section-head">
-              <h2 id="governance-heading">定期規則覆盤與貝葉斯學習機制 (Bayesian Rule Governance)</h2>
+              <h2 id="governance-heading">規則覆盤及貝葉斯學習</h2>
             </div>
             <div id="governance-summary"></div>
           </section>
 
           <div class="table-section">
             <div class="section-head">
-              <h2 id="outcomes-caption">推薦對比現實追蹤紀錄（已按同日同股同向去重）</h2>
+              <h2 id="outcomes-caption">實戰覆盤追蹤紀錄（去重交易）</h2>
               <span class="meta-count" id="outcomes-count-label"></span>
             </div>
-            <div id="outcomes-empty" class="empty-card" hidden>尚無已記錄的推薦追蹤樣本。每次每日掃描觸發信號時，系統會自動將當日推薦寫入 data/app/recommendations_log.csv（免費 EOD 版），並於其後 10 個交易日自動交叉驗證正股與期權表現。</div>
+            <div id="outcomes-empty" class="empty-card" hidden>尚無追蹤紀錄。每日掃描觸發訊號後會自動寫入 data/app/recommendations_log.csv，並於其後 10 個交易日跟進正股及期權表現。</div>
             <div tabindex="0" role="region" aria-labelledby="outcomes-caption" class="table-wrapper" id="outcomes-table-wrap">
               <table id="outcomes-table">
                 <thead>
                   <tr>
                     <th scope="col" data-type="text"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">掃描日</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">代號 / 股票</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">代號 / 股份</button></th>
                     <th scope="col" data-type="text"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">主規則 / 結構 / 共振</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">預測策略勝率</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">出場勝負 (淨&gt;0%)</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">預測淨回報中位</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">實際期權淨回報</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">預測勝率</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">平倉結果</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">預測淨回報</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">實際淨回報</button></th>
                     <th scope="col" data-type="number"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">MFE / MAE</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">狀態 / 離場 / 計價</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="outcomes-table" command="--sort" aria-description="可排序">狀態 / 離場</button></th>
                   </tr>
                 </thead>
                 <tbody id="outcomes-tbody"></tbody>
@@ -292,20 +292,20 @@
 
           <div class="table-section">
             <div class="section-head">
-              <h2 id="tracked-rules-caption">已有推薦追蹤紀錄之規則後驗表現（規則層獨立累計）</h2>
+              <h2 id="tracked-rules-caption">已追蹤規則表現（規則層累計）</h2>
             </div>
             <div tabindex="0" role="region" aria-labelledby="tracked-rules-caption" class="table-wrapper">
               <table id="tracked-rules-table">
                 <thead>
                   <tr>
                     <th scope="col" data-type="text"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">規則 ID</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">生命週期</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">歷史策略勝率</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">追蹤樣本(已結算)</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">實測勝率</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">貝葉斯後驗勝率</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">追蹤淨期權均回報</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">治理備註</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">狀態</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">歷史勝率</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">追蹤 (已平倉)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">實際勝率</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">後驗勝率</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">追蹤淨均回報</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="tracked-rules-table" command="--sort" aria-description="可排序">備註</button></th>
                   </tr>
                 </thead>
                 <tbody id="tracked-rules-tbody"></tbody>
@@ -319,24 +319,24 @@
       <!-- Tab 4: Rule Registry -->
       <div role="tabpanel" id="panel-registry" aria-labelledby="tab-registry" hidden>
         <div class="panel-body">
-          <search class="filter-bar" aria-label="規則庫搜尋與篩選">
+          <search class="filter-bar" aria-label="規則庫篩選">
             <div class="filter-group">
-              <label for="reg-search">搜尋規則 / 指標</label>
+              <label for="reg-search">搜尋規則</label>
               <input type="search" id="reg-search" placeholder="例如 RSI14、strict_3d、exit...">
             </div>
             <div class="filter-group">
               <label for="reg-dir">方向</label>
               <select id="reg-dir">
                 <option value="ALL">全部</option>
-                <option value="Low">超賣認購 (Low)</option>
-                <option value="High">超買認沽 (High)</option>
+                <option value="Low">超賣買 Call</option>
+                <option value="High">超買買 Put</option>
               </select>
             </div>
             <div class="filter-group">
               <label for="reg-tier">級別</label>
               <select id="reg-tier">
                 <option value="ALL">全部</option>
-                <option value="core">核心驗證</option>
+                <option value="core">核心</option>
                 <option value="candidate">候選 (n≥30)</option>
                 <option value="small_sample">小樣本 (n&lt;30)</option>
               </select>
@@ -345,7 +345,7 @@
 
           <div class="table-section">
             <div class="section-head">
-              <h2 id="registry-caption">全規則庫（原篩選條件：10日正股&gt;2%反彈 ≥ 80% 且 提升 ≥ 10pp + 核心規則）</h2>
+              <h2 id="registry-caption">規則庫總覽（原篩選條件：10日正股&gt;2%反彈率 ≥ 80% 且提升 ≥ 10pp + 核心規則）</h2>
               <span class="meta-count" id="registry-count-label"></span>
             </div>
             <div tabindex="0" role="region" aria-labelledby="registry-caption" class="table-wrapper">
@@ -354,14 +354,14 @@
                   <tr>
                     <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">規則名稱</button></th>
                     <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">方向</button></th>
-                    <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">級別 / 狀態</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">樣本數 (日期數)</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">正股&gt;2%反彈率 (篩選)</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">狀態</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">樣本 (日數)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">正股&gt;2%反彈率 (原篩選)</button></th>
                     <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">反彈提升 (pp)</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">10日收市超額</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">10日超額</button></th>
                     <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">樣本外同向</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">歷史策略勝率</button></th>
-                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">後驗勝率%</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">歷史勝率</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="registry-table" command="--sort" aria-description="可排序">後驗勝率</button></th>
                   </tr>
                 </thead>
                 <tbody id="registry-tbody"></tbody>
@@ -375,7 +375,7 @@
   </main>
 
   <footer class="app-footer">
-    <p><strong>風險與合規聲明：</strong>本工具僅作個人量化研究、回測驗證與交易日誌學習之用，並不構成任何證券或衍生工具之買賣要約或投資建議，系統亦永遠不會自動下單。歷史研究顯示 904 個組合經日期聚類校正及 Benjamini-Hochberg FDR (q &lt; 0.05) 檢驗後 0 個達統計顯著，過去表現不代表未來回報。</p>
+    <p><strong>風險聲明：</strong>本工具僅供個人量化研究及覆盤學習，不構成任何投資建議或買賣要約，亦不會自動落盤。歷史研究 904 個組合經日期聚類校正及 BH-FDR (q &lt; 0.05) 檢驗後 0 個達統計顯著，過往表現不代表將來回報。</p>
   </footer>
 
   <div id="table-sort-status" class="sr-only" role="status"></div>
