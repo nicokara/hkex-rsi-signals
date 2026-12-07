@@ -61,7 +61,7 @@
       "posterior_win_pct": 82.93,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_80_20_strict_2d_in_streak",
@@ -110,7 +110,7 @@
       "posterior_win_pct": 58.54,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_80_20_strict_3d_exit",
@@ -159,7 +159,7 @@
       "posterior_win_pct": 87.5,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_80_20_strict_3d_in_streak",
@@ -208,7 +208,7 @@
       "posterior_win_pct": 75.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_80_20_strict_3d_in_streak",
@@ -257,7 +257,7 @@
       "posterior_win_pct": 67.39,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_2d_exit",
@@ -306,7 +306,7 @@
       "posterior_win_pct": 79.31,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_3d_exit",
@@ -355,7 +355,7 @@
       "posterior_win_pct": 83.78,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_relaxed_3of4_exit",
@@ -404,7 +404,7 @@
       "posterior_win_pct": 83.78,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_85_15_relaxed_3of4_exit",
@@ -453,7 +453,7 @@
       "posterior_win_pct": 77.14,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_3d_exit",
@@ -502,7 +502,7 @@
       "posterior_win_pct": 75.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_90_10_strict_3d_exit",
@@ -551,7 +551,7 @@
       "posterior_win_pct": 75.34,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_2d_exit",
@@ -600,7 +600,7 @@
       "posterior_win_pct": 78.87,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_1d_exit",
@@ -649,7 +649,7 @@
       "posterior_win_pct": 82.57,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_90_10_relaxed_4of5_exit",
@@ -698,7 +698,7 @@
       "posterior_win_pct": 65.79,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_85_15_strict_1d_exit",
@@ -747,7 +747,7 @@
       "posterior_win_pct": 75.12,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_90_10_strict_1d_in_streak",
@@ -796,7 +796,7 @@
       "posterior_win_pct": 78.23,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_90_10_strict_2d_exit",
@@ -845,7 +845,7 @@
       "posterior_win_pct": 73.38,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_90_10_strict_2d_in_streak",
@@ -894,7 +894,7 @@
       "posterior_win_pct": 77.54,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_90_10_relaxed_3of4_exit",
@@ -943,7 +943,7 @@
       "posterior_win_pct": 74.03,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_85_15_strict_3d_exit",
@@ -992,7 +992,7 @@
       "posterior_win_pct": 76.6,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_85_15_strict_2d_exit",
@@ -1041,7 +1041,7 @@
       "posterior_win_pct": 70.48,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_85_15_relaxed_3of4_exit",
@@ -1090,7 +1090,7 @@
       "posterior_win_pct": 75.68,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_1d_exit",
@@ -1139,7 +1139,7 @@
       "posterior_win_pct": 75.94,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_85_15_relaxed_4of5_exit",
@@ -1188,7 +1188,7 @@
       "posterior_win_pct": 74.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI6_90_10_strict_5d_exit",
@@ -1237,7 +1237,7 @@
       "posterior_win_pct": 72.5,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_85_15_relaxed_3of4_exit",
@@ -1286,7 +1286,7 @@
       "posterior_win_pct": 74.58,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI6_90_10_relaxed_4of5_exit",
@@ -1335,7 +1335,7 @@
       "posterior_win_pct": 72.92,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_90_10_strict_1d_exit",
@@ -1384,7 +1384,7 @@
       "posterior_win_pct": 72.01,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_85_15_strict_2d_in_streak",
@@ -1433,7 +1433,7 @@
       "posterior_win_pct": 77.88,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_85_15_strict_3d_exit",
@@ -1482,7 +1482,7 @@
       "posterior_win_pct": 73.21,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_85_15_strict_3d_in_streak",
@@ -1531,7 +1531,7 @@
       "posterior_win_pct": 73.81,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_3d_in_streak",
@@ -1580,7 +1580,7 @@
       "posterior_win_pct": 75.68,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_85_15_strict_5d_exit",
@@ -1629,7 +1629,7 @@
       "posterior_win_pct": 69.57,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_80_20_strict_5d_in_streak",
@@ -1678,7 +1678,7 @@
       "posterior_win_pct": 69.23,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI14_80_20_relaxed_3of4_in_streak",
@@ -1727,7 +1727,7 @@
       "posterior_win_pct": 79.55,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_85_15_relaxed_3of4_in_streak",
@@ -1776,7 +1776,7 @@
       "posterior_win_pct": 73.29,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_90_10_strict_1d_exit",
@@ -1825,7 +1825,7 @@
       "posterior_win_pct": 77.14,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI14_80_20_strict_1d_in_streak",
@@ -1874,7 +1874,7 @@
       "posterior_win_pct": 74.64,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_90_10_strict_1d_in_streak",
@@ -1923,7 +1923,7 @@
       "posterior_win_pct": 76.47,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_85_15_strict_2d_exit",
@@ -1972,7 +1972,7 @@
       "posterior_win_pct": 71.84,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_85_15_strict_1d_in_streak",
@@ -2021,7 +2021,7 @@
       "posterior_win_pct": 79.1,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_80_20_strict_5d_exit",
@@ -2070,7 +2070,7 @@
       "posterior_win_pct": 70.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_80_20_relaxed_4of5_in_streak",
@@ -2119,7 +2119,7 @@
       "posterior_win_pct": 71.15,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_85_15_relaxed_3of4_in_streak",
@@ -2168,7 +2168,7 @@
       "posterior_win_pct": 77.19,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI14_80_20_strict_1d_exit",
@@ -2217,7 +2217,7 @@
       "posterior_win_pct": 71.53,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_80_20_strict_1d_in_streak",
@@ -2266,7 +2266,7 @@
       "posterior_win_pct": 71.34,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_90_10_relaxed_4of5_exit",
@@ -2315,7 +2315,7 @@
       "posterior_win_pct": 75.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI9_90_10_strict_5d_exit",
@@ -2364,7 +2364,7 @@
       "posterior_win_pct": 50.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI14_90_10_strict_1d_exit",
@@ -2413,7 +2413,7 @@
       "posterior_win_pct": 50.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI14_90_10_strict_2d_exit",
@@ -2462,7 +2462,7 @@
       "posterior_win_pct": 100.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI14_90_10_strict_2d_in_streak",
@@ -2511,7 +2511,7 @@
       "posterior_win_pct": 100.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_strict_1d_exit",
@@ -2560,7 +2560,7 @@
       "posterior_win_pct": 91.3,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_strict_1d_in_streak",
@@ -2609,7 +2609,7 @@
       "posterior_win_pct": 86.96,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_5d_exit",
@@ -2658,7 +2658,7 @@
       "posterior_win_pct": 73.33,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_5d_in_streak",
@@ -2707,7 +2707,7 @@
       "posterior_win_pct": 90.91,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_strict_2d_exit",
@@ -2756,7 +2756,7 @@
       "posterior_win_pct": 90.91,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_strict_2d_in_streak",
@@ -2805,7 +2805,7 @@
       "posterior_win_pct": 90.91,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_relaxed_3of4_exit",
@@ -2854,7 +2854,7 @@
       "posterior_win_pct": 100.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_relaxed_3of4_in_streak",
@@ -2903,7 +2903,7 @@
       "posterior_win_pct": 100.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_strict_3d_exit",
@@ -2952,7 +2952,7 @@
       "posterior_win_pct": 100.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_strict_3d_in_streak",
@@ -3001,7 +3001,7 @@
       "posterior_win_pct": 100.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_relaxed_4of5_exit",
@@ -3050,7 +3050,7 @@
       "posterior_win_pct": 100.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_90_10_relaxed_4of5_in_streak",
@@ -3099,7 +3099,7 @@
       "posterior_win_pct": 100.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_85_15_relaxed_4of5_exit",
@@ -3148,7 +3148,7 @@
       "posterior_win_pct": 75.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI6_90_10_strict_5d_exit",
@@ -3197,7 +3197,7 @@
       "posterior_win_pct": 75.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_5d_in_streak",
@@ -3246,7 +3246,7 @@
       "posterior_win_pct": 80.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_relaxed_4of5_exit",
@@ -3295,7 +3295,7 @@
       "posterior_win_pct": 77.78,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_relaxed_4of5_in_streak",
@@ -3344,7 +3344,7 @@
       "posterior_win_pct": 81.48,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_5d_exit",
@@ -3393,7 +3393,7 @@
       "posterior_win_pct": 81.82,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI14_80_20_strict_5d_in_streak",
@@ -3442,7 +3442,7 @@
       "posterior_win_pct": 80.0,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     },
     {
       "rule_id": "Low_RSI14_80_20_relaxed_4of5_in_streak",
@@ -3491,7 +3491,7 @@
       "posterior_win_pct": 85.19,
       "live_mean_opt_ret": null,
       "calibration_drift_pp": 0.0,
-      "governance_note": "尚無免費 EOD 推薦追蹤紀錄（使用歷史先驗）"
+      "governance_note": "尚無追蹤紀錄（沿用歷史先驗）"
     }
   ],
   "lifecycle_counts": {
