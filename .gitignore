@@ -1,0 +1,14 @@
+# Runtime & EOD price cache (rebuilt automatically in CI/local runs)
+data/hk_ohlcv_eod.csv.gz
+data/app/latest_scan.json
+
+# Generated dashboards & markdown reports
+outputs/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
