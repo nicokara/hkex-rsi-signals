@@ -54,14 +54,14 @@
       "prior_alpha": 16.585,
       "prior_beta": 3.415,
       "live_n": 5,
-      "live_closed_n": 4,
+      "live_closed_n": 5,
       "live_unique_dates": 4,
-      "live_wins": 4,
+      "live_wins": 5,
       "live_win_rate_pct": 100.0,
-      "posterior_win_pct": 85.77,
-      "live_mean_opt_ret": 0.48,
+      "posterior_win_pct": 86.34,
+      "live_mean_opt_ret": 0.4186,
       "calibration_drift_pp": 17.1,
-      "governance_note": "追蹤中（已平倉 4 / 持倉中 1）"
+      "governance_note": "追蹤中（已平倉 5 / 持倉中 0）"
     },
     {
       "rule_id": "Low_RSI9_80_20_strict_2d_in_streak",
@@ -249,15 +249,15 @@
       "hist_opt_win_rate_pct": 67.39,
       "prior_alpha": 13.478,
       "prior_beta": 6.522,
-      "live_n": 49,
-      "live_closed_n": 42,
-      "live_unique_dates": 26,
-      "live_wins": 22,
-      "live_win_rate_pct": 52.4,
-      "posterior_win_pct": 57.22,
-      "live_mean_opt_ret": 0.0111,
-      "calibration_drift_pp": -15.0,
-      "governance_note": "追蹤出現衰退/偏差 (-15.0pp)，降級觀察"
+      "live_n": 50,
+      "live_closed_n": 47,
+      "live_unique_dates": 27,
+      "live_wins": 25,
+      "live_win_rate_pct": 53.2,
+      "posterior_win_pct": 57.43,
+      "live_mean_opt_ret": 0.0177,
+      "calibration_drift_pp": -14.2,
+      "governance_note": "追蹤中（已平倉 47 / 持倉中 3）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_2d_exit",
@@ -1524,14 +1524,14 @@
       "prior_alpha": 14.762,
       "prior_beta": 5.238,
       "live_n": 23,
-      "live_closed_n": 17,
+      "live_closed_n": 21,
       "live_unique_dates": 14,
-      "live_wins": 13,
-      "live_win_rate_pct": 76.5,
-      "posterior_win_pct": 75.03,
-      "live_mean_opt_ret": 0.2627,
-      "calibration_drift_pp": 2.7,
-      "governance_note": "追蹤中（已平倉 17 / 持倉中 6）"
+      "live_wins": 14,
+      "live_win_rate_pct": 66.7,
+      "posterior_win_pct": 70.15,
+      "live_mean_opt_ret": 0.2172,
+      "calibration_drift_pp": -7.1,
+      "governance_note": "追蹤中（已平倉 21 / 持倉中 2）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_3d_in_streak",
@@ -1720,14 +1720,14 @@
       "prior_alpha": 15.909,
       "prior_beta": 4.091,
       "live_n": 5,
-      "live_closed_n": 4,
+      "live_closed_n": 5,
       "live_unique_dates": 4,
-      "live_wins": 4,
+      "live_wins": 5,
       "live_win_rate_pct": 100.0,
-      "posterior_win_pct": 82.95,
-      "live_mean_opt_ret": 0.48,
+      "posterior_win_pct": 83.64,
+      "live_mean_opt_ret": 0.4186,
       "calibration_drift_pp": 20.5,
-      "governance_note": "追蹤中（已平倉 4 / 持倉中 1）"
+      "governance_note": "追蹤中（已平倉 5 / 持倉中 0）"
     },
     {
       "rule_id": "Low_RSI6_85_15_relaxed_3of4_in_streak",
@@ -1769,14 +1769,14 @@
       "prior_alpha": 14.658,
       "prior_beta": 5.342,
       "live_n": 26,
-      "live_closed_n": 20,
+      "live_closed_n": 24,
       "live_unique_dates": 14,
-      "live_wins": 14,
-      "live_win_rate_pct": 70.0,
-      "posterior_win_pct": 71.65,
-      "live_mean_opt_ret": 0.2144,
-      "calibration_drift_pp": -3.3,
-      "governance_note": "追蹤中（已平倉 20 / 持倉中 6）"
+      "live_wins": 15,
+      "live_win_rate_pct": 62.5,
+      "posterior_win_pct": 67.4,
+      "live_mean_opt_ret": 0.1826,
+      "calibration_drift_pp": -10.8,
+      "governance_note": "追蹤中（已平倉 24 / 持倉中 2）"
     },
     {
       "rule_id": "Low_RSI9_90_10_strict_1d_exit",
@@ -2014,14 +2014,14 @@
       "prior_alpha": 15.821,
       "prior_beta": 4.179,
       "live_n": 11,
-      "live_closed_n": 8,
+      "live_closed_n": 9,
       "live_unique_dates": 9,
-      "live_wins": 5,
-      "live_win_rate_pct": 62.5,
-      "posterior_win_pct": 74.36,
-      "live_mean_opt_ret": 0.0586,
-      "calibration_drift_pp": -16.6,
-      "governance_note": "追蹤中（已平倉 8 / 持倉中 3）"
+      "live_wins": 6,
+      "live_win_rate_pct": 66.7,
+      "posterior_win_pct": 75.24,
+      "live_mean_opt_ret": 0.0826,
+      "calibration_drift_pp": -12.4,
+      "governance_note": "追蹤中（已平倉 9 / 持倉中 2）"
     },
     {
       "rule_id": "High_RSI14_80_20_strict_5d_exit",
@@ -2112,14 +2112,14 @@
       "prior_alpha": 14.231,
       "prior_beta": 5.769,
       "live_n": 38,
-      "live_closed_n": 31,
+      "live_closed_n": 34,
       "live_unique_dates": 18,
-      "live_wins": 20,
-      "live_win_rate_pct": 64.5,
-      "posterior_win_pct": 67.12,
-      "live_mean_opt_ret": 0.1575,
-      "calibration_drift_pp": -6.6,
-      "governance_note": "追蹤中（已平倉 31 / 持倉中 7）"
+      "live_wins": 21,
+      "live_win_rate_pct": 61.8,
+      "posterior_win_pct": 65.24,
+      "live_mean_opt_ret": 0.1473,
+      "calibration_drift_pp": -9.4,
+      "governance_note": "追蹤中（已平倉 34 / 持倉中 4）"
     },
     {
       "rule_id": "Low_RSI9_85_15_relaxed_3of4_in_streak",
@@ -2161,14 +2161,14 @@
       "prior_alpha": 15.439,
       "prior_beta": 4.561,
       "live_n": 4,
-      "live_closed_n": 3,
+      "live_closed_n": 4,
       "live_unique_dates": 4,
-      "live_wins": 2,
-      "live_win_rate_pct": 66.7,
-      "posterior_win_pct": 75.82,
-      "live_mean_opt_ret": 0.18,
-      "calibration_drift_pp": -10.5,
-      "governance_note": "追蹤中（已平倉 3 / 持倉中 1）"
+      "live_wins": 3,
+      "live_win_rate_pct": 75.0,
+      "posterior_win_pct": 76.83,
+      "live_mean_opt_ret": 0.1782,
+      "calibration_drift_pp": -2.2,
+      "governance_note": "追蹤中（已平倉 4 / 持倉中 0）"
     },
     {
       "rule_id": "Low_RSI14_80_20_strict_1d_exit",
@@ -2259,14 +2259,14 @@
       "prior_alpha": 14.268,
       "prior_beta": 5.732,
       "live_n": 48,
-      "live_closed_n": 44,
+      "live_closed_n": 47,
       "live_unique_dates": 22,
-      "live_wins": 28,
-      "live_win_rate_pct": 63.6,
-      "posterior_win_pct": 66.04,
-      "live_mean_opt_ret": 0.1078,
-      "calibration_drift_pp": -7.7,
-      "governance_note": "追蹤中（已平倉 44 / 持倉中 4）"
+      "live_wins": 30,
+      "live_win_rate_pct": 63.8,
+      "posterior_win_pct": 66.07,
+      "live_mean_opt_ret": 0.1082,
+      "calibration_drift_pp": -7.5,
+      "governance_note": "追蹤中（已平倉 47 / 持倉中 1）"
     },
     {
       "rule_id": "Low_RSI9_90_10_relaxed_4of5_exit",
@@ -3502,16 +3502,16 @@
   },
   "weight_diagnostics": {
     "ready": true,
-    "closed_n": 150,
+    "closed_n": 160,
     "correlations": {
-      "sub_hit_lift": 0.025,
-      "sub_sample_size": -0.124,
-      "sub_oos": -0.177,
-      "sub_regime": -0.13,
-      "sub_clustering": -0.392
+      "sub_hit_lift": 0.033,
+      "sub_sample_size": -0.127,
+      "sub_oos": -0.182,
+      "sub_regime": -0.126,
+      "sub_clustering": -0.324
     }
   },
   "rolling_discoveries": [],
-  "updated_at": "2026-12-07T15:52:21.779761+00:00",
+  "updated_at": "2026-12-08T15:13:45.683191+00:00",
   "seed_note": "Clean seed registry derived from trading_insight 2021-2026 research priors (live counters reset to 0)."
 }
