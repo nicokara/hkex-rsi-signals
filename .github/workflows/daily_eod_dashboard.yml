@@ -2,8 +2,16 @@ name: Daily HK EOD RSI Dashboard (GitHub Pages)
 
 on:
   schedule:
-    # Mon-Fri 08:45 UTC == 16:45 HKT (HKT has no DST, after HKEX 16:10 close)
-    - cron: "45 8 * * 1-5"
+    # Mon-Fri off-peak minutes to avoid GitHub Actions :00/:15/:30/:45 scheduler drops:
+    # Primary 08:47 UTC (16:47 HKT) + backup retry 09:23 UTC (17:23 HKT)
+    - cron: "47 8 * * 1-5"
+    - cron: "23 9 * * 1-5"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "README.md"
+      - "data/app/**"
   workflow_dispatch:
 
 permissions:
@@ -45,7 +53,7 @@ jobs:
           restore-keys: |
             eod-ohlcv-
 
-      - name: Run Free EOD scan and build static GitHub Pages HTML
+      - name: Run HK EOD scan and build static GitHub Pages HTML
         run: |
           python -m src.app.scan --write-pages-index
 

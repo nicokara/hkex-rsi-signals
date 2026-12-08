@@ -1007,7 +1007,7 @@
       btn.disabled = true;
       msg.className = "refresh-msg ok";
       msg.textContent = isHttp
-        ? "港股交易日 16:45 HKT 自動更新"
+        ? "交易日 16:47 / 17:23 HKT 自動更新"
         : "靜態報告（開 start_eod_dashboard.bat 可手動更新）";
       return;
     }
