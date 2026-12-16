@@ -249,15 +249,15 @@
       "hist_opt_win_rate_pct": 67.39,
       "prior_alpha": 13.478,
       "prior_beta": 6.522,
-      "live_n": 50,
+      "live_n": 52,
       "live_closed_n": 49,
-      "live_unique_dates": 27,
+      "live_unique_dates": 28,
       "live_wins": 26,
       "live_win_rate_pct": 53.1,
       "posterior_win_pct": 57.21,
       "live_mean_opt_ret": 0.0178,
       "calibration_drift_pp": -14.3,
-      "governance_note": "追蹤中（已平倉 49 / 持倉中 1）"
+      "governance_note": "追蹤中（已平倉 49 / 持倉中 3）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_2d_exit",
@@ -3512,6 +3512,6 @@
     }
   },
   "rolling_discoveries": [],
-  "updated_at": "2026-12-16T04:24:08.381660+00:00",
+  "updated_at": "2026-12-16T19:10:30.353064+00:00",
   "seed_note": "Clean seed registry derived from trading_insight 2021-2026 research priors (live counters reset to 0)."
 }
