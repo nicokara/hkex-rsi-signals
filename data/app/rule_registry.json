@@ -1523,15 +1523,15 @@
       "hist_opt_win_rate_pct": 73.81,
       "prior_alpha": 14.762,
       "prior_beta": 5.238,
-      "live_n": 24,
+      "live_n": 25,
       "live_closed_n": 23,
-      "live_unique_dates": 15,
+      "live_unique_dates": 16,
       "live_wins": 14,
       "live_win_rate_pct": 60.9,
       "posterior_win_pct": 66.89,
       "live_mean_opt_ret": 0.1743,
       "calibration_drift_pp": -12.9,
-      "governance_note": "追蹤中（已平倉 23 / 持倉中 1）"
+      "governance_note": "追蹤中（已平倉 23 / 持倉中 2）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_3d_in_streak",
@@ -1768,9 +1768,9 @@
       "hist_opt_win_rate_pct": 73.29,
       "prior_alpha": 14.658,
       "prior_beta": 5.342,
-      "live_n": 27,
+      "live_n": 28,
       "live_closed_n": 26,
-      "live_unique_dates": 15,
+      "live_unique_dates": 16,
       "live_wins": 15,
       "live_win_rate_pct": 57.7,
       "posterior_win_pct": 64.47,
@@ -2111,15 +2111,15 @@
       "hist_opt_win_rate_pct": 71.15,
       "prior_alpha": 14.231,
       "prior_beta": 5.769,
-      "live_n": 40,
+      "live_n": 41,
       "live_closed_n": 38,
-      "live_unique_dates": 20,
+      "live_unique_dates": 21,
       "live_wins": 22,
       "live_win_rate_pct": 57.9,
       "posterior_win_pct": 62.47,
       "live_mean_opt_ret": 0.1198,
       "calibration_drift_pp": -13.3,
-      "governance_note": "追蹤中（已平倉 38 / 持倉中 2）"
+      "governance_note": "追蹤中（已平倉 38 / 持倉中 3）"
     },
     {
       "rule_id": "Low_RSI9_85_15_relaxed_3of4_in_streak",
@@ -2258,15 +2258,15 @@
       "hist_opt_win_rate_pct": 71.34,
       "prior_alpha": 14.268,
       "prior_beta": 5.732,
-      "live_n": 48,
+      "live_n": 49,
       "live_closed_n": 48,
-      "live_unique_dates": 22,
+      "live_unique_dates": 23,
       "live_wins": 31,
       "live_win_rate_pct": 64.6,
       "posterior_win_pct": 66.57,
       "live_mean_opt_ret": 0.1063,
       "calibration_drift_pp": -6.8,
-      "governance_note": "追蹤中（已平倉 48 / 持倉中 0）"
+      "governance_note": "追蹤中（已平倉 48 / 持倉中 1）"
     },
     {
       "rule_id": "Low_RSI9_90_10_relaxed_4of5_exit",
@@ -3512,6 +3512,6 @@
     }
   },
   "rolling_discoveries": [],
-  "updated_at": "2026-12-21T19:08:11.097553+00:00",
+  "updated_at": "2026-12-22T16:14:07.327784+00:00",
   "seed_note": "Clean seed registry derived from trading_insight 2021-2026 research priors (live counters reset to 0)."
 }
