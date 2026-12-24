@@ -103,14 +103,14 @@
       "prior_alpha": 11.707,
       "prior_beta": 8.293,
       "live_n": 30,
-      "live_closed_n": 28,
+      "live_closed_n": 29,
       "live_unique_dates": 18,
-      "live_wins": 17,
-      "live_win_rate_pct": 60.7,
-      "posterior_win_pct": 59.81,
-      "live_mean_opt_ret": 0.0935,
-      "calibration_drift_pp": 2.2,
-      "governance_note": "追蹤中（已平倉 28 / 持倉中 2）"
+      "live_wins": 18,
+      "live_win_rate_pct": 62.1,
+      "posterior_win_pct": 60.63,
+      "live_mean_opt_ret": 0.1069,
+      "calibration_drift_pp": 3.5,
+      "governance_note": "追蹤中（已平倉 29 / 持倉中 1）"
     },
     {
       "rule_id": "High_RSI14_80_20_strict_3d_exit",
@@ -249,15 +249,15 @@
       "hist_opt_win_rate_pct": 67.39,
       "prior_alpha": 13.478,
       "prior_beta": 6.522,
-      "live_n": 54,
-      "live_closed_n": 51,
-      "live_unique_dates": 30,
-      "live_wins": 27,
-      "live_win_rate_pct": 52.9,
-      "posterior_win_pct": 57.01,
-      "live_mean_opt_ret": 0.0165,
-      "calibration_drift_pp": -14.4,
-      "governance_note": "追蹤中（已平倉 51 / 持倉中 3）"
+      "live_n": 55,
+      "live_closed_n": 52,
+      "live_unique_dates": 31,
+      "live_wins": 28,
+      "live_win_rate_pct": 53.8,
+      "posterior_win_pct": 57.61,
+      "live_mean_opt_ret": 0.0254,
+      "calibration_drift_pp": -13.5,
+      "governance_note": "追蹤中（已平倉 52 / 持倉中 3）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_2d_exit",
@@ -789,14 +789,14 @@
       "prior_alpha": 15.646,
       "prior_beta": 4.354,
       "live_n": 19,
-      "live_closed_n": 18,
+      "live_closed_n": 19,
       "live_unique_dates": 13,
-      "live_wins": 10,
-      "live_win_rate_pct": 55.6,
-      "posterior_win_pct": 67.49,
-      "live_mean_opt_ret": 0.029,
-      "calibration_drift_pp": -22.7,
-      "governance_note": "追蹤出現衰退/偏差 (-22.7pp)，降級觀察"
+      "live_wins": 11,
+      "live_win_rate_pct": 57.9,
+      "posterior_win_pct": 68.32,
+      "live_mean_opt_ret": 0.0528,
+      "calibration_drift_pp": -20.3,
+      "governance_note": "追蹤出現衰退/偏差 (-20.3pp)，降級觀察"
     },
     {
       "rule_id": "Low_RSI6_90_10_strict_2d_exit",
@@ -1524,14 +1524,14 @@
       "prior_alpha": 14.762,
       "prior_beta": 5.238,
       "live_n": 25,
-      "live_closed_n": 23,
+      "live_closed_n": 24,
       "live_unique_dates": 16,
-      "live_wins": 14,
-      "live_win_rate_pct": 60.9,
-      "posterior_win_pct": 66.89,
-      "live_mean_opt_ret": 0.1743,
-      "calibration_drift_pp": -12.9,
-      "governance_note": "追蹤中（已平倉 23 / 持倉中 2）"
+      "live_wins": 15,
+      "live_win_rate_pct": 62.5,
+      "posterior_win_pct": 67.64,
+      "live_mean_opt_ret": 0.1871,
+      "calibration_drift_pp": -11.3,
+      "governance_note": "追蹤中（已平倉 24 / 持倉中 1）"
     },
     {
       "rule_id": "High_RSI9_90_10_strict_3d_in_streak",
@@ -1741,7 +1741,7 @@
       "trigger": "in_streak",
       "horizon_d": 10,
       "tier": "candidate",
-      "lifecycle_status": "watchlist",
+      "lifecycle_status": "core",
       "passes_80_10": true,
       "n_events": 307,
       "n_unique_dates": 189,
@@ -1769,14 +1769,14 @@
       "prior_alpha": 14.658,
       "prior_beta": 5.342,
       "live_n": 28,
-      "live_closed_n": 26,
+      "live_closed_n": 27,
       "live_unique_dates": 16,
-      "live_wins": 15,
-      "live_win_rate_pct": 57.7,
-      "posterior_win_pct": 64.47,
-      "live_mean_opt_ret": 0.1474,
-      "calibration_drift_pp": -15.6,
-      "governance_note": "追蹤出現衰退/偏差 (-15.6pp)，降級觀察"
+      "live_wins": 16,
+      "live_win_rate_pct": 59.3,
+      "posterior_win_pct": 65.23,
+      "live_mean_opt_ret": 0.1597,
+      "calibration_drift_pp": -14.0,
+      "governance_note": "追蹤達標（27 宗 / 16 日，後驗勝率 65.2%，淨回報 +16.0%），晉升核心"
     },
     {
       "rule_id": "Low_RSI9_90_10_strict_1d_exit",
@@ -2112,14 +2112,14 @@
       "prior_alpha": 14.231,
       "prior_beta": 5.769,
       "live_n": 41,
-      "live_closed_n": 38,
+      "live_closed_n": 40,
       "live_unique_dates": 21,
-      "live_wins": 22,
-      "live_win_rate_pct": 57.9,
-      "posterior_win_pct": 62.47,
-      "live_mean_opt_ret": 0.1198,
-      "calibration_drift_pp": -13.3,
-      "governance_note": "追蹤中（已平倉 38 / 持倉中 3）"
+      "live_wins": 23,
+      "live_win_rate_pct": 57.5,
+      "posterior_win_pct": 62.05,
+      "live_mean_opt_ret": 0.1248,
+      "calibration_drift_pp": -13.7,
+      "governance_note": "追蹤中（已平倉 40 / 持倉中 1）"
     },
     {
       "rule_id": "Low_RSI9_85_15_relaxed_3of4_in_streak",
@@ -2259,14 +2259,14 @@
       "prior_alpha": 14.268,
       "prior_beta": 5.732,
       "live_n": 49,
-      "live_closed_n": 48,
+      "live_closed_n": 49,
       "live_unique_dates": 23,
-      "live_wins": 31,
-      "live_win_rate_pct": 64.6,
-      "posterior_win_pct": 66.57,
-      "live_mean_opt_ret": 0.1063,
-      "calibration_drift_pp": -6.8,
-      "governance_note": "追蹤中（已平倉 48 / 持倉中 1）"
+      "live_wins": 32,
+      "live_win_rate_pct": 65.3,
+      "posterior_win_pct": 67.06,
+      "live_mean_opt_ret": 0.114,
+      "calibration_drift_pp": -6.0,
+      "governance_note": "追蹤中（已平倉 49 / 持倉中 0）"
     },
     {
       "rule_id": "Low_RSI9_90_10_relaxed_4of5_exit",
@@ -3495,23 +3495,23 @@
     }
   ],
   "lifecycle_counts": {
-    "core": 7,
-    "watchlist": 7,
+    "core": 8,
+    "watchlist": 6,
     "candidate": 32,
     "small_sample": 25
   },
   "weight_diagnostics": {
     "ready": true,
-    "closed_n": 183,
+    "closed_n": 187,
     "correlations": {
-      "sub_hit_lift": 0.037,
-      "sub_sample_size": -0.109,
-      "sub_oos": -0.169,
+      "sub_hit_lift": 0.021,
+      "sub_sample_size": -0.106,
+      "sub_oos": -0.164,
       "sub_regime": -0.118,
-      "sub_clustering": -0.256
+      "sub_clustering": -0.239
     }
   },
   "rolling_discoveries": [],
-  "updated_at": "2026-12-23T16:42:06.031978+00:00",
+  "updated_at": "2026-12-24T15:57:46.525455+00:00",
   "seed_note": "Clean seed registry derived from trading_insight 2021-2026 research priors (live counters reset to 0)."
 }
