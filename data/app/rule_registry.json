@@ -1776,7 +1776,7 @@
       "posterior_win_pct": 65.23,
       "live_mean_opt_ret": 0.1597,
       "calibration_drift_pp": -14.0,
-      "governance_note": "追蹤達標（27 宗 / 16 日，後驗勝率 65.2%，淨回報 +16.0%），晉升核心"
+      "governance_note": "追蹤中（已平倉 27 / 持倉中 1）"
     },
     {
       "rule_id": "Low_RSI9_90_10_strict_1d_exit",
@@ -3512,6 +3512,6 @@
     }
   },
   "rolling_discoveries": [],
-  "updated_at": "2026-12-24T15:57:46.525455+00:00",
+  "updated_at": "2026-12-24T16:35:19.487189+00:00",
   "seed_note": "Clean seed registry derived from trading_insight 2021-2026 research priors (live counters reset to 0)."
 }
