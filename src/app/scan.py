@@ -77,7 +77,7 @@ def catchup_missed_dates(
     dataset_ctx: dict[str, Any],
     latest_date: str,
     log_path: Path = RECOMMENDATIONS_LOG_PATH,
-    max_catchup_days: int = 15,
+    max_catchup_days: int = 30,
 ) -> tuple[list[str], int]:
     """Zero-lookahead catch-up for any benchmark trading days skipped between last logged date and latest_date."""
     last_logged = _last_logged_scan_date(log_path)
