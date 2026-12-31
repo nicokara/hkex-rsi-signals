@@ -249,15 +249,15 @@
       "hist_opt_win_rate_pct": 67.39,
       "prior_alpha": 13.478,
       "prior_beta": 6.522,
-      "live_n": 55,
-      "live_closed_n": 54,
-      "live_unique_dates": 31,
-      "live_wins": 29,
-      "live_win_rate_pct": 53.7,
-      "posterior_win_pct": 57.4,
-      "live_mean_opt_ret": 0.0255,
-      "calibration_drift_pp": -13.7,
-      "governance_note": "追蹤中（已平倉 54 / 持倉中 1）"
+      "live_n": 56,
+      "live_closed_n": 55,
+      "live_unique_dates": 32,
+      "live_wins": 30,
+      "live_win_rate_pct": 54.5,
+      "posterior_win_pct": 57.97,
+      "live_mean_opt_ret": 0.0258,
+      "calibration_drift_pp": -12.8,
+      "governance_note": "追蹤中（已平倉 55 / 持倉中 1）"
     },
     {
       "rule_id": "High_RSI14_85_15_strict_2d_exit",
@@ -3502,16 +3502,16 @@
   },
   "weight_diagnostics": {
     "ready": true,
-    "closed_n": 189,
+    "closed_n": 190,
     "correlations": {
-      "sub_hit_lift": 0.023,
+      "sub_hit_lift": 0.025,
       "sub_sample_size": -0.105,
       "sub_oos": -0.163,
       "sub_regime": -0.117,
-      "sub_clustering": -0.238
+      "sub_clustering": -0.239
     }
   },
   "rolling_discoveries": [],
-  "updated_at": "2026-12-30T18:26:42.018887+00:00",
+  "updated_at": "2026-12-31T05:47:41.190723+00:00",
   "seed_note": "Clean seed registry derived from trading_insight 2021-2026 research priors (live counters reset to 0)."
 }
