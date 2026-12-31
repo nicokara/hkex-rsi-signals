@@ -6,18 +6,23 @@ import json
 import math
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
+
+import pandas as pd
 
 from .build_dashboard import build_dashboard
 from .config import (
     APP_DATA_DIR,
     APP_OUT_DIR,
+    BENCHMARK_CODE,
     DEFAULT_ALLOC_PCT,
     DEFAULT_CAPITAL_HKD,
     DEFAULT_MAX_CONCURRENT,
     EXIT_POLICY_ID,
     LATEST_SCAN_JSON_PATH,
     PRIMARY_HORIZON,
+    RECOMMENDATIONS_LOG_PATH,
     RULE_HIT_MIN_PCT,
     RULE_LIFT_MIN_PP,
 )
@@ -48,6 +53,68 @@ def _json_sanitize(obj: Any) -> Any:
     if isinstance(obj, float):
         return obj if math.isfinite(obj) else None
     return obj
+
+
+def _last_logged_scan_date(log_path: Path) -> str | None:
+    """Return the latest YYYY-MM-DD scan_date already recorded in recommendations_log.csv, or None."""
+    if not log_path.exists() or log_path.stat().st_size == 0:
+        return None
+    try:
+        df = pd.read_csv(log_path, usecols=["scan_date"])
+    except Exception:
+        return None
+    if df.empty or "scan_date" not in df.columns:
+        return None
+    dates = df["scan_date"].dropna().astype(str).str.slice(0, 10)
+    dates = dates[dates.str.len() == 10]
+    return str(dates.max()) if not dates.empty else None
+
+
+def catchup_missed_dates(
+    ohlcv_df: pd.DataFrame,
+    universe_df: pd.DataFrame,
+    rules: list[dict[str, Any]],
+    dataset_ctx: dict[str, Any],
+    latest_date: str,
+    log_path: Path = RECOMMENDATIONS_LOG_PATH,
+    max_catchup_days: int = 15,
+) -> tuple[list[str], int]:
+    """Zero-lookahead catch-up for any benchmark trading days skipped between last logged date and latest_date."""
+    last_logged = _last_logged_scan_date(log_path)
+    if not last_logged or last_logged >= latest_date:
+        return [], 0
+
+    bench_dates = sorted(
+        ohlcv_df.loc[ohlcv_df["code"].astype(str).str.strip() == BENCHMARK_CODE, "date"]
+        .astype(str)
+        .str.slice(0, 10)
+        .unique()
+        .tolist()
+    )
+    missed_dates = [d for d in bench_dates if last_logged < d < latest_date]
+    if not missed_dates:
+        return [], 0
+    if max_catchup_days > 0 and len(missed_dates) > max_catchup_days:
+        missed_dates = missed_dates[-max_catchup_days:]
+
+    total_added = 0
+    for dt_str in missed_dates:
+        past_scan = scan_as_of_date(
+            ohlcv_df=ohlcv_df,
+            universe_df=universe_df,
+            rules=rules,
+            as_of_date=dt_str,
+            chart_bars=0,
+        )
+        if not past_scan["fired_items"]:
+            continue
+        past_scored = score_fired_signals(past_scan["fired_items"])
+        past_picked = pick_options_for_signals(past_scored, dataset_ctx)
+        _, past_all = annotate_trade_groups(past_picked)
+        if past_all:
+            total_added += append_recommendations_log(past_all, log_path=log_path)
+
+    return missed_dates, total_added
 
 
 def run_scan(
@@ -107,6 +174,18 @@ def run_scan(
         deduped_recent.append(top_rh)
     deduped_recent.sort(key=lambda x: (x["date"], x.get("posterior_win_pct", 0.0)), reverse=True)
 
+    catchup_dates: list[str] = []
+    catchup_logged = 0
+    if (not skip_log) and (as_of is None):
+        catchup_dates, catchup_logged = catchup_missed_dates(
+            ohlcv_df=dataset_ctx["ohlcv_df"],
+            universe_df=dataset_ctx["universe_df"],
+            rules=registry["rules"],
+            dataset_ctx=dataset_ctx,
+            latest_date=str(scan_res["scan_date"]),
+            log_path=RECOMMENDATIONS_LOG_PATH,
+        )
+
     logged_new = 0
     if (not skip_log) and all_picked:
         logged_new = append_recommendations_log(all_picked)
@@ -141,6 +220,8 @@ def run_scan(
             "source_summary": dataset_ctx.get("source_summary", {}),
             "new_bars_added": dataset_ctx["new_bars_added"],
             "logged_new_count": logged_new,
+            "catchup_dates": catchup_dates,
+            "catchup_logged_count": catchup_logged,
             "universe_stats": {
                 "included_stocks": int(dataset_ctx["universe_df"]["included"].sum()),
                 "optionable_stocks": len(opt_set),
@@ -181,10 +262,11 @@ def run_scan(
     LATEST_SCAN_JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     html_dated, html_latest = build_dashboard(payload, write_pages_index=write_pages_index)
 
+    catchup_note = f", catchup={len(catchup_dates)}d (+{catchup_logged} recs)" if catchup_dates else ""
     print(
         f"[OK] EOD Scan complete ({payload['scan_date']} | mode={payload['data_mode']}): "
         f"trades={len(primary_picked)} (rule_triggers={len(all_picked)}, optionable={opt_count}), "
-        f"watchlist={len(scan_res['watchlist_items'])}, recent10d={len(deduped_recent)}"
+        f"watchlist={len(scan_res['watchlist_items'])}, recent10d={len(deduped_recent)}{catchup_note}"
     )
     print(f"JSON: {LATEST_SCAN_JSON_PATH}")
     print(f"HTML: {html_latest} (archived: {html_dated})")

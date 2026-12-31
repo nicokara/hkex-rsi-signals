@@ -19,6 +19,7 @@ from src.app.evidence import score_fired_signals  # noqa: E402
 from src.app.option_picker import bsm_price, pick_options_for_signals  # noqa: E402
 from src.app.revisit_rules import revisit_rules  # noqa: E402
 from src.app.rules_registry import build_rule_registry  # noqa: E402
+from src.app.scan import catchup_missed_dates  # noqa: E402
 from src.app.signals import scan_as_of_date  # noqa: E402
 
 
@@ -150,6 +151,99 @@ class TestLearningLoop(unittest.TestCase):
             self.assertGreaterEqual(ev["summary"]["closed_count"], 1)
             rev = revisit_rules(registry=reg, eval_path=eval_p, write_registry=False, write_report=False)
             self.assertTrue(any(r.get("live_n", 0) > 0 for r in rev["registry"]["rules"]))
+
+    def test_catchup_missed_dates_logs_skipped_days_without_duplicates(self) -> None:
+        # Construct 260 trading days where index 241 triggers oversold rules,
+        # index 238 is the last logged date, and index 244 is latest_date (skipping 239..243).
+        dates = pd.bdate_range("2025-11-01", periods=260).strftime("%Y-%m-%d").tolist()
+        hsi_close = np.full(len(dates), 21000.0)
+        hsi_close[239:242] = np.array([20500.0, 20100.0, 19800.0], dtype=float)
+        hsi_close[242:] = 21200.0
+
+        stk_close = np.full(len(dates), 100.0)
+        for i in range(1, 239):
+            stk_close[i] = 100.0 + (0.2 if i % 2 == 0 else -0.2)
+        stk_close[239] = 90.0
+        stk_close[240] = 81.0
+        stk_close[241] = 72.0
+        stk_close[242:] = np.linspace(76.0, 96.0, len(dates) - 242)
+
+        def _mk(code: str, cl: np.ndarray) -> pd.DataFrame:
+            return pd.DataFrame(
+                {
+                    "code": code,
+                    "date": dates,
+                    "open": cl,
+                    "high": cl * 1.01,
+                    "low": cl * 0.99,
+                    "close": cl,
+                    "volume": 1_000_000.0,
+                    "turnover": cl * 1_000_000.0,
+                }
+            )
+
+        ohlcv = pd.concat([_mk("HK.800000", hsi_close), _mk("HK.00700", stk_close)], ignore_index=True)
+        uni = pd.DataFrame(
+            [{"code": "HK.00700", "stock_name": "騰訊控股", "segment": "HSTECH", "in_hsi": True, "in_hscei": True, "in_hstech": True, "included": True}]
+        )
+        opt_ctx = {"optionable_df": pd.DataFrame([{"code": "HK.00700", "option_vol_rank": 1}])}
+        reg = copy.deepcopy(build_rule_registry(force_rebuild=False))
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            log_p = Path(tmpdir) / "recommendations_log.csv"
+
+            # Empty/missing log should NOT backfill automatically
+            empty_dates, empty_added = catchup_missed_dates(
+                ohlcv_df=ohlcv,
+                universe_df=uni,
+                rules=reg["rules"],
+                dataset_ctx=opt_ctx,
+                latest_date=dates[244],
+                log_path=log_p,
+            )
+            self.assertEqual(empty_dates, [])
+            self.assertEqual(empty_added, 0)
+
+            # Seed an existing log entry on dates[238] so dates[239..243] are missed before latest_date=dates[244]
+            seed_row = {c: 0 for c in LOG_COLUMNS}
+            seed_row.update(
+                {
+                    "rec_id": f"{dates[238]}|HK.00700|Low_RSI6_80_20_strict_3d_in_streak|Deep_ITM",
+                    "scan_date": dates[238],
+                    "code": "HK.00700",
+                    "stock_name": "騰訊控股",
+                    "rule_id": "Low_RSI6_80_20_strict_3d_in_streak",
+                    "direction": "Low",
+                    "tier": "core",
+                }
+            )
+            pd.DataFrame([seed_row], columns=LOG_COLUMNS).to_csv(log_p, index=False)
+
+            missed, added = catchup_missed_dates(
+                ohlcv_df=ohlcv,
+                universe_df=uni,
+                rules=reg["rules"],
+                dataset_ctx=opt_ctx,
+                latest_date=dates[244],
+                log_path=log_p,
+            )
+            self.assertEqual(missed, dates[239:244])
+            self.assertGreater(added, 0)
+
+            logged_df = pd.read_csv(log_p)
+            self.assertIn(dates[241], set(logged_df["scan_date"].astype(str)))
+
+            # Second call with same latest_date must be idempotent (0 duplicates)
+            _, added_again = catchup_missed_dates(
+                ohlcv_df=ohlcv,
+                universe_df=uni,
+                rules=reg["rules"],
+                dataset_ctx=opt_ctx,
+                latest_date=dates[244],
+                log_path=log_p,
+            )
+            self.assertEqual(added_again, 0)
+            self.assertEqual(len(pd.read_csv(log_p)), len(logged_df))
 
 
 if __name__ == "__main__":
